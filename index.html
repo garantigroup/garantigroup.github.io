@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="გარანტი ჯგუფი — ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციები. თბილისი • ბათუმი">
+<title>GARANTI GROUP | ალუმინი, მინა და მეტალოპლასტმასი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#102c43;--muted:#647989;--blue:#0b477b;--blue2:#12649a;
+ --gold:#e4b85f;--paper:#f4f7fa;--white:#fff;--line:#e2eaf0;
+ --shadow:0 24px 70px rgba(11,45,70,.11);--round:22px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;color:var(--ink);font-family:"Manrope","Noto Sans Georgian",sans-serif;background:var(--paper);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:#d8eafa;color:#103c60}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topline{position:relative;z-index:8;background:#071e32;color:#c5d5e0;font-size:11px;padding:10px 0;letter-spacing:.25px}
+.topline .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topline .wrap>span:first-child:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 10px 1px 0;box-shadow:0 0 0 4px #e4b85f20}
+.topline a{color:#fff;font-weight:700}
+header{position:absolute;z-index:10;top:36px;left:0;width:100%;color:white}
+.nav{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff35}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.2px;min-width:210px}
+.brand-logo{width:58px;height:58px;object-fit:contain;flex:0 0 auto;display:block;background:#fff;border-radius:16px;padding:5px;box-shadow:0 8px 25px #00182a36}
+.brand small{display:block;font-size:9px;letter-spacing:2.8px;font-weight:700;opacity:.72;margin-top:5px}
+.links{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:700}
+.links a{opacity:.88;transition:color .2s,opacity .2s,transform .2s}
+.links a:hover{color:var(--gold);opacity:1;transform:translateY(-1px)}
+.nav-cta{border:1px solid #ffffff75;padding:13px 19px;border-radius:999px;background:#ffffff0d}
+.nav-cta:hover{background:var(--gold);border-color:var(--gold);color:#102c43!important}
+.menu{display:none;background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+.hero{min-height:740px;height:min(850px,100vh);position:relative;display:flex;align-items:center;color:white;overflow:hidden;background:radial-gradient(ellipse at 82% 43%,#1c6b9c 0%,transparent 38%),radial-gradient(ellipse at 72% 100%,#174c72 0%,transparent 44%),linear-gradient(118deg,#071e32 0%,#0b3455 55%,#0a426d 100%)}
+.hero:before{content:"";position:absolute;right:-3%;top:8%;width:61%;height:91%;background:linear-gradient(120deg,#ffffff0b,#ffffff1b),repeating-linear-gradient(90deg,transparent 0 16.4%,#e6f4ff35 16.6% 16.9%,transparent 17.1% 33%),repeating-linear-gradient(0deg,transparent 0 23%,#e6f4ff35 23.2% 23.5%,transparent 23.7% 47%);clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);transform:skewY(-5deg);filter:drop-shadow(0 30px 45px #00182a55);border-left:1px solid #ffffff35}
+.hero:after{content:"";position:absolute;right:13%;bottom:-5%;width:34%;height:76%;border:12px solid #e9f5ff45;border-bottom:0;border-left-width:7px;box-shadow:inset 0 0 0 2px #fff2,0 0 90px #4ba2d21c;transform:skewY(-5deg)}
+.hero-content{position:relative;z-index:2;padding-top:75px;max-width:680px}
+.eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:800;color:#f1c976}
+.eyebrow:before{content:"";width:38px;height:2px;background:var(--gold);box-shadow:0 0 14px #e4b85f80}
+h1{font-size:clamp(43px,5.7vw,78px);line-height:1.13;letter-spacing:-2.8px;margin:25px 0 22px;font-weight:800;text-shadow:0 8px 30px #00182a20}
+h1 span{color:#f0c66f}
+.hero p{font-size:15px;line-height:2;color:#d0dfeb;max-width:535px;margin:0 0 34px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;font-size:11px;font-weight:800;letter-spacing:.2px;transition:.25s;border:1px solid transparent;border-radius:999px}
+.btn-gold{background:linear-gradient(135deg,#f0cb7a,#d9a94f);color:#102b40;box-shadow:0 10px 28px #dcae5633}
+.btn-gold:hover{background:#f6d895;transform:translateY(-3px);box-shadow:0 15px 34px #dcae5644}
+.btn-outline{border-color:#ffffff70;color:white;background:#ffffff08}
+.btn-outline:hover{background:#ffffff18;transform:translateY(-2px)}
+.hero-note{position:absolute;z-index:2;right:24px;bottom:35px;display:flex;gap:14px;align-items:center;color:#fff;font-size:9px;letter-spacing:2px;writing-mode:vertical-rl;opacity:.8}
+.hero-note:before{content:"";height:50px;width:1px;background:var(--gold)}
+.stats{background:#fff;position:relative;z-index:3;margin:-1px auto 0;box-shadow:0 20px 55px #0b2d4610;border-bottom:1px solid #e8eef3}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0}
+.stat{padding:4px 26px;border-right:1px solid #e7edf1;position:relative}
+.stat:first-child{padding-left:0}.stat:last-child{border:0}
+.stat strong{font-size:29px;color:var(--blue);display:block;letter-spacing:-1.2px}
+.stat span{font-size:10px;color:var(--muted);display:block;margin-top:7px}
+section{padding:108px 0;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.section-head h2{font-size:clamp(31px,3.6vw,48px);line-height:1.22;letter-spacing:-1.8px;margin:14px 0 0}
+.section-head p{max-width:410px;color:var(--muted);font-size:12px;line-height:2;margin:0}
+.kicker{font-size:9px;letter-spacing:3px;color:#ae8037;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";display:inline-block;width:23px;height:2px;background:var(--gold)}
+.services{background:linear-gradient(180deg,#f5f8fb,#edf3f8)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:#fff;padding:33px 30px 30px;min-height:275px;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s;border:1px solid #e7edf2;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #17374a08}
+.service:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #e8eff4;border-radius:50%;right:-57px;bottom:-65px;transition:.35s}
+.service:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#c5d9e7}
+.service:hover:after{transform:scale(1.35);border-color:#d7e7f2}
+.service-icon{width:56px;height:56px;border:1px solid #dce8ef;border-radius:15px;display:grid;place-items:center;color:var(--blue);margin-bottom:27px;background:linear-gradient(145deg,#f6fbff,#eaf3f9);box-shadow:inset 0 1px #fff}
+.service-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.service h3{font-size:16px;margin:0 0 12px;position:relative;z-index:1}
+.service p{font-size:11px;line-height:1.95;color:var(--muted);margin:0;max-width:290px;position:relative;z-index:1}
+.service .num{position:absolute;right:25px;top:29px;font-size:10px;color:#aebdc8;letter-spacing:1.5px;font-weight:800}
+.about{background:#fff;overflow:hidden}
+.about:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #eaf0f4;border-radius:50%;left:-250px;top:10%;box-shadow:0 0 0 45px #f6f9fb,0 0 0 90px #fafcfd;pointer-events:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:82px;align-items:center;position:relative}
+.visual{height:500px;position:relative;background:linear-gradient(145deg,#c7d9e3,#edf2f2 58%,#a9c0cb);overflow:hidden;border-radius:24px;box-shadow:0 25px 60px #17374a20}
+.visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#fff9,transparent 28%),linear-gradient(135deg,transparent 45%,#fff3);z-index:1}
+.visual .tower{position:absolute;bottom:-8%;left:12%;width:62%;height:112%;background:linear-gradient(90deg,#7397a8,#e0edf1 12%,#9cbac8 13%,#dce9ed 25%,#82a6b6 26%,#e6eff1 45%,#9ab6c2 46%,#d7e7eb 64%,#7396a8 65%,#dce9ed);transform:skewY(-8deg);box-shadow:20px 0 35px #34515d35}
+.visual .tower:before{content:"";position:absolute;inset:8% 7%;background:repeating-linear-gradient(0deg,transparent 0 54px,#f5fbfbb5 56px 60px),repeating-linear-gradient(90deg,transparent 0 65px,#f5fbfbb5 67px 71px)}
+.visual .slab{position:absolute;bottom:0;left:0;width:100%;height:24%;background:linear-gradient(150deg,#315e7b,#0b3455);clip-path:polygon(0 45%,100% 0,100% 100%,0 100%);z-index:2}
+.visual-tag{position:absolute;left:24px;bottom:24px;background:#fff;padding:17px 21px;box-shadow:0 14px 38px #17374a20;border-radius:13px;z-index:3;border:1px solid #e8eef2}
+.visual-tag strong{display:block;font-size:18px;color:var(--blue)}
+.visual-tag span{font-size:9px;color:var(--muted)}
+.about-copy{position:relative}
+.about-copy h2{font-size:clamp(31px,3.6vw,47px);line-height:1.22;letter-spacing:-1.8px;margin:16px 0 22px}
+.about-copy p{font-size:12px;line-height:2.1;color:var(--muted);margin:0 0 18px}
+.ticks{list-style:none;padding:0;margin:25px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ticks li{font-size:11px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ticks li:before{content:"✓";color:#946a27;border:1px solid #e7d7b8;background:#fcf7ed;border-radius:7px;width:22px;height:22px;display:grid;place-items:center;font-size:11px;flex:none}
+.projects{background:radial-gradient(ellipse at 100% 0%,#154d73 0%,transparent 42%),linear-gradient(130deg,#071e32,#0b3453 72%,#0b3d62);color:white;overflow:hidden}
+.projects:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff0b 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.projects .wrap{position:relative;z-index:1}
+.projects .section-head p{color:#bdccd7}.projects .section-head h2{color:#fff}
+.project-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:230px 230px;gap:15px}
+.project{position:relative;overflow:hidden;background:#31566a;border-radius:17px;border:1px solid #ffffff20;box-shadow:0 15px 38px #00172a26;isolation:isolate}
+.project:before{content:"";position:absolute;inset:0;transition:transform .6s;z-index:-1}
+.project:hover:before{transform:scale(1.08)}
+.project:after{content:"↗";position:absolute;right:17px;top:17px;width:34px;height:34px;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center;color:white;font-size:15px;background:#082a4380;opacity:0;transform:translateY(5px);transition:.3s}
+.project:hover:after{opacity:1;transform:translateY(0)}
+.p1:before{background:linear-gradient(0deg,#071e32f0,transparent 65%),repeating-linear-gradient(90deg,#c5d4d6 0 2px,transparent 3px 31px),linear-gradient(125deg,#8ca8ae,#e0e7e5 48%,#567887)}
+.p2:before{background:linear-gradient(0deg,#071e32ed,transparent 75%),repeating-linear-gradient(0deg,transparent 0 45px,#e3e9e6 47px 51px),repeating-linear-gradient(90deg,#829da5 0 65px,#d8e1e0 68px 73px),linear-gradient(120deg,#c8d3d1,#63818d)}
+.p3:before{background:linear-gradient(0deg,#071e32ed,transparent 75%),repeating-linear-gradient(90deg,#cdd8d6 0 4px,transparent 5px 54px),linear-gradient(130deg,#a2b8b9,#52778a)}
+.p4:before{background:linear-gradient(0deg,#071e32ed,transparent 75%),repeating-linear-gradient(0deg,transparent 0 60px,#dbe3e2 62px 66px),linear-gradient(115deg,#829da5,#dce4e2 60%,#69838d)}
+.p5:before{background:linear-gradient(0deg,#071e32ed,transparent 75%),repeating-linear-gradient(90deg,transparent 0 35px,#e1e7e6 37px 41px),linear-gradient(120deg,#597d8d,#bfcfce)}
+.project-label{position:absolute;bottom:22px;left:24px;right:20px;z-index:1}
+.project-label small{font-size:8px;letter-spacing:2px;color:#f0c66f;text-transform:uppercase;font-weight:800}
+.project-label h3{font-size:15px;margin:7px 0 0;line-height:1.5}
+.project:first-child .project-label h3{font-size:21px}
+.brand-section{background:#fff;overflow:hidden}
+.brand-section .section-head{margin-bottom:35px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:30px;border:1px solid #e6edf2;padding:29px 32px;flex-wrap:wrap;border-radius:18px;background:linear-gradient(120deg,#fbfdff,#f3f8fb);box-shadow:0 10px 30px #15354808}
+.brand-chip{font-weight:800;color:#9aabb7;font-size:19px;letter-spacing:1px;text-align:center}
+.brand-chip small{font-size:8px;display:block;letter-spacing:2px;text-align:center;font-weight:700;margin-top:4px}
+.brand-copy{font-size:11px;color:var(--muted);max-width:420px;line-height:1.9}
+.contact{background:linear-gradient(180deg,#edf3f7,#e5edf3)}
+.contact-card{background:radial-gradient(ellipse at 100% 0%,#1b6697 0%,transparent 42%),linear-gradient(125deg,#0a2b47,#0c4774);color:white;padding:60px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;position:relative;overflow:hidden;border-radius:24px;box-shadow:0 24px 70px #0b345326}
+.contact-card:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff08),radial-gradient(#ffffff0b 1px,transparent 1px);background-size:auto,18px 18px;pointer-events:none}
+.contact-card:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff20;border-radius:50%;right:20%;top:-270px;box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff06}
+.contact-copy,.contact-info{position:relative;z-index:1}
+.contact h2{font-size:clamp(30px,3.6vw,46px);line-height:1.25;margin:15px 0}
+.contact-copy p{font-size:12px;color:#c5d4df;line-height:2;max-width:400px}
+.contact-info{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.info{display:flex;align-items:center;gap:14px}
+.info-icon{width:44px;height:44px;border:1px solid #ffffff3b;border-radius:13px;display:grid;place-items:center;color:#f0c66f;background:#ffffff0b}
+.info small{display:block;font-size:9px;color:#bdcbd5;margin-bottom:5px}
+.info strong{font-size:12px;font-weight:700}
+.contact-actions{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}
+footer{background:#061a2b;color:#b9c9d4;padding:28px 0;font-size:10px;border-top:1px solid #ffffff12}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.foot b{color:#fff}.foot-links{display:flex;gap:22px}.foot a:hover{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.service,.project,.btn{will-change:transform}.service{animation:rise .65s both}.service:nth-child(2){animation-delay:.06s}.service:nth-child(3){animation-delay:.12s}.service:nth-child(4){animation-delay:.18s}.service:nth-child(5){animation-delay:.24s}.service:nth-child(6){animation-delay:.3s}@keyframes rise{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:900px){.links{gap:15px}.links a{font-size:10px}.about-grid{gap:42px}.project-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}.project:first-child{grid-row:span 2}.project:nth-child(2){grid-column:span 1}.contact-card{padding:44px;gap:28px}}
+@media(max-width:650px){.wrap{width:min(100% - 36px,1180px)}.topline .wrap{justify-content:center}.topline .top-extra{display:none}header{top:35px}.nav{height:74px}.brand{gap:10px;min-width:0}.brand-logo{width:48px;height:48px;border-radius:13px}.brand small{font-size:8px;letter-spacing:2px}.menu{display:block}.links{display:none;position:absolute;top:74px;left:0;right:0;background:#092943;padding:18px 20px 22px;flex-direction:column;align-items:stretch;gap:0;border:1px solid #ffffff20;border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 35px #00182a55}.links.open{display:flex}.links a{padding:13px 5px;border-bottom:1px solid #ffffff18;font-size:12px}.links .nav-cta{text-align:center;margin-top:12px;border:1px solid #ffffff65;padding:13px}.hero{height:740px;min-height:680px}.hero:before{width:100%;right:-30%;top:32%;height:70%;opacity:.65}.hero:after{right:5%;bottom:-4%;height:47%;width:50%;border-width:8px}.hero-content{padding-top:65px}h1{letter-spacing:-1.7px;font-size:44px}.hero p{font-size:13px}.hero-note{display:none}.stats-grid{grid-template-columns:1fr 1fr;row-gap:22px;padding:25px 0}.stat{padding:0 15px}.stat:nth-child(2){border:0}.stat:nth-child(3){padding-left:0}.stat strong{font-size:23px}section{padding:72px 0}.section-head{display:block;margin-bottom:32px}.section-head p{margin-top:18px}.service-grid{grid-template-columns:1fr;gap:12px}.service{min-height:0;padding:25px;border-radius:15px}.service-icon{margin-bottom:18px}.about-grid{grid-template-columns:1fr;gap:35px}.visual{height:340px;border-radius:18px}.ticks{gap:12px}.ticks li{font-size:10px}.project-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 175px 175px;gap:10px}.project:first-child{grid-column:span 2;grid-row:span 1}.project:nth-child(2){grid-column:span 1}.project{border-radius:13px}.project-label{left:13px;bottom:14px}.project-label h3{font-size:12px}.project:first-child .project-label h3{font-size:16px}.brand-row{justify-content:center;padding:25px 18px;gap:20px}.brand-copy{width:100%;text-align:center}.contact-card{grid-template-columns:1fr;padding:34px 24px;gap:26px;border-radius:18px}.contact-info{gap:16px}.foot{flex-direction:column;text-align:center}.foot-links{gap:15px}}
+@media(max-width:380px){h1{font-size:39px}.project-grid{grid-template-rows:220px 160px 160px}.ticks{grid-template-columns:1fr}}
+
+
+:root{--ink:#102c43;--muted:#647989;--blue:#0b477b;--blue2:#12649a;--gold:#e4b85f;--paper:#f4f7fa}
+.hero{background:radial-gradient(ellipse at 80% 40%,#1e6d9f,transparent 42%),linear-gradient(120deg,#061b2e,#0c4774)}
+.service{border-radius:18px}.contact-card{background:linear-gradient(125deg,#092a46,#0c4774)}
+
+</style>
+
+<style>
+:root{--gg-chat-button-height:58px}
+#gg-chat-toggle,#gg-chat-panel,#gg-chat-teaser{margin-bottom:var(--gg-chat-button-height)}
+#gg-chat-panel{max-height:calc(100dvh - 120px - var(--gg-chat-button-height))}
+#gg-chat-toggle{position:fixed;height:var(--gg-chat-button-height);right:24px;bottom:24px;z-index:9999;border:0;border-radius:999px;background:linear-gradient(135deg,#0b477b,#12649a);color:white;box-shadow:0 12px 32px #082d4c66;padding:16px 20px;display:flex;align-items:center;gap:10px;font:700 13px "Noto Sans Georgian",sans-serif;cursor:pointer}
+#gg-chat-toggle svg{width:24px;height:24px}#gg-chat-panel{position:fixed;right:24px;bottom:94px;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100dvh - 115px));z-index:9999;background:white;border-radius:22px;box-shadow:0 20px 70px #061a2b55;display:none;flex-direction:column;overflow:hidden;border:1px solid #e2eaf0;font-family:"Noto Sans Georgian",sans-serif}#gg-chat-panel.gg-open{display:flex}
+.gg-chat-head{background:linear-gradient(120deg,#071e32,#12649a);padding:19px;color:white;display:flex;align-items:center;justify-content:space-between}.gg-chat-head strong{font-size:15px}.gg-chat-head small{display:block;color:#c5e2f5;margin-top:5px;font-size:11px}.gg-chat-close{border:0;background:#ffffff25;color:white;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:22px}
+#gg-chat-messages{flex:1;overflow-y:auto;padding:18px;background:#f5f8fb;display:flex;flex-direction:column;gap:12px}.gg-bubble{padding:12px 14px;border-radius:15px;max-width:90%;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.gg-bot{align-self:flex-start;background:white;color:#17374a;border:1px solid #e2eaf0;border-bottom-left-radius:4px}.gg-user{align-self:flex-end;background:#0b477b;color:white;border-bottom-right-radius:4px}.gg-chat-quick{display:flex;gap:7px;padding:9px 13px;overflow-x:auto}.gg-chat-quick button{white-space:nowrap;background:#edf4fa;border:1px solid #d6e6f0;color:#0b477b;padding:8px 10px;border-radius:999px;font-size:11px;cursor:pointer}.gg-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e2eaf0}.gg-chat-form input{min-width:0;flex:1;border:1px solid #dce7ee;border-radius:12px;padding:12px;font:12px "Noto Sans Georgian",sans-serif;outline-color:#12649a}.gg-chat-form button{background:#0b477b;color:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}.gg-chat-form button:disabled{opacity:.5}.gg-chat-foot{text-align:center;font-size:9px;color:#8295a3;padding:0 0 9px}@media(max-width:650px){#gg-chat-toggle{right:14px;bottom:14px}#gg-chat-panel{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(580px,calc(100dvh - 100px))}}
+</style>
+<!-- Garanti Group design 01 / publish refresh 2026-10-21 -->
+<link rel="stylesheet" href="upgrade.css?v=projects-location-type-20261028">
+<style id="gg-mobile-polish">
+/* Responsive header + hero refinement */
+header .nav{gap:24px}
+header .brand{flex:0 0 auto;min-width:0;max-width:270px}
+header .brand>span{font-size:clamp(14px,1.35vw,19px);line-height:1.2}
+header .links{margin-left:auto;gap:clamp(10px,1.5vw,25px);min-width:0}
+header .links a{white-space:nowrap}
+.hero-content{width:min(100%,680px)}
+.hero h1{overflow-wrap:normal;text-wrap:balance}
+.hero .actions{align-items:center}
+.hero .actions .btn{min-height:48px}
+@media(max-width:1100px){
+header .nav{gap:12px}
+header .brand-logo{width:49px;height:49px}
+header .brand{gap:9px}
+header .links{gap:12px}
+header .links a{font-size:11px}
+header .nav-cta{padding:12px 14px}
+}
+@media(max-width:900px){
+header .nav{height:78px}
+header .menu{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:12px;flex:0 0 auto;margin-left:auto}
+header .links{display:none;position:absolute;top:78px;left:16px;right:16px;max-height:calc(100dvh - 120px);overflow:auto;margin:0;padding:12px 18px 18px;background:#092943f5;backdrop-filter:blur(14px);border:1px solid #ffffff25;border-radius:0 0 18px 18px;box-shadow:0 20px 45px #00182a55;flex-direction:column;align-items:stretch;gap:0}
+header .links.open{display:flex}
+header .links a{display:block;padding:13px 8px;font-size:13px;border-bottom:1px solid #ffffff1d}
+header .links .nav-cta{margin-top:12px;text-align:center;border:1px solid #ffffff55;border-radius:12px}
+}
+@media(max-width:650px){
+html,body{max-width:100%;overflow-x:clip}
+.topline{font-size:10px}
+header{top:34px}
+header .nav{height:72px}
+header .brand{max-width:calc(100% - 65px)}
+header .brand-logo{width:43px;height:43px;padding:4px;border-radius:12px}
+header .brand>span{font-size:15px;letter-spacing:0}
+header .brand small{font-size:8px;letter-spacing:1.4px}
+header .links{top:72px}
+.hero{height:auto;min-height:0;padding:164px 0 90px;align-items:flex-start}
+.hero:before{width:110%;right:-60%;top:18%;height:85%;opacity:.35}
+.hero:after{width:45%;height:36%;right:-10%;bottom:-6%;opacity:.25}
+.hero-content{padding-top:0;max-width:100%}
+.hero .eyebrow{font-size:10px;letter-spacing:1.8px;line-height:1.6}
+.hero h1{font-size:clamp(32px,8.5vw,46px);letter-spacing:-1.1px;line-height:1.25;margin:22px 0 18px;max-width:100%;text-wrap:pretty}
+.hero p{font-size:14px;line-height:1.85;max-width:38ch;margin-bottom:26px}
+.hero .actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:380px}
+.hero .actions .btn,.hero .actions .gg-wizard-launch{width:100%;min-height:50px;margin:0;justify-content:center;text-align:center}
+.hero-note{display:none}
+#gg-chat-toggle{right:14px;bottom:14px}
+#gg-chat-panel{right:12px;bottom:82px;max-height:calc(100dvh - 105px - var(--gg-chat-button-height));width:calc(100vw - 24px);height:min(590px,calc(100dvh - 105px))}
+#order.gg-wizard-modal{padding:8px!important}
+#order.gg-wizard-modal>.wrap{max-height:calc(100dvh - 16px);border-radius:17px}
+}
+@media(max-width:370px){header .brand>span{font-size:13px}.hero h1{font-size:31px}}
+</style>
+<link rel="stylesheet" href="home-v2.css?v=project-carousel-20261028">
+<script src="home-v2.js?v=20261028" defer></script>
+</head>
+ 
+<style>
+#gw-open{position:fixed;left:22px;bottom:24px;z-index:900;background:#0b477b;color:white;border:0;border-radius:40px;padding:15px 22px;font-weight:800;box-shadow:0 10px 35px #102c4355;cursor:pointer}
+#gw-overlay{position:fixed;inset:0;background:#071e32bd;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+#gw-overlay.open{display:flex}
+#gw-modal{background:#fff;color:#102c43;width:min(680px,100%);max-height:94dvh;overflow:auto;border-radius:24px;padding:28px;box-shadow:0 30px 90px #0005;font-family:Manrope,"Noto Sans Georgian",sans-serif}
+#gw-modal *{box-sizing:border-box}
+.gw-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.gw-head h2{font-size:23px;margin:0}
+#gw-close{border:0;background:#eef3f8;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:24px}
+.gw-progress{height:6px;background:#e5edf4;border-radius:10px;margin:23px 0;overflow:hidden}
+#gw-bar{height:100%;background:#12649a;transition:width .25s}
+.gw-step{display:none}
+.gw-step.active{display:block}
+.gw-step h3{font-size:21px;margin:0 0 18px}
+.gw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gw-choice{border:2px solid #e1eaf2;border-radius:15px;padding:20px 12px;background:#f7fafc;cursor:pointer;text-align:center;font-weight:700}
+.gw-choice.selected{border-color:#12649a;background:#eaf4ff;color:#0b477b}
+.gw-field{display:grid;gap:7px;margin:12px 0;font-size:13px;font-weight:700}
+.gw-field input,.gw-field select,.gw-field textarea{width:100%;padding:13px;border:1px solid #ccd9e4;border-radius:11px;font:inherit;color:#102c43;background:white}
+.gw-field textarea{min-height:90px;resize:vertical}
+.gw-actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+.gw-btn{background:#0b477b;color:#fff;border:0;border-radius:12px;padding:13px 23px;font-weight:800;cursor:pointer}
+.gw-btn.secondary{background:#eaf0f6;color:#102c43}
+.gw-summary{background:#f3f7fb;border:1px solid #dfe9f2;padding:15px;border-radius:13px;margin:10px 0;line-height:1.8}
+#gw-message{color:#b42318;font-size:13px;margin-top:12px}
+@media(max-width:600px){#gw-modal{padding:20px;border-radius:17px}.gw-grid{grid-template-columns:1fr 1fr}.gw-choice{padding:15px 7px;font-size:12px}#gw-open{left:14px;bottom:14px}}
+</style>
+
+<button id="gw-open" type="button">＋ შეკვეთის განთავსება</button>
+
+<div id="gw-overlay">
+<div id="gw-modal" role="dialog" aria-modal="true" aria-label="შეკვეთის განთავსება">
+<div class="gw-head">
+<h2>შეკვეთის განთავსება</h2>
+<button id="gw-close" type="button" aria-label="დახურვა">×</button>
+</div>
+<div class="gw-progress"><div id="gw-bar"></div></div>
+<div id="gw-content"></div>
+<p id="gw-message" role="alert"></p>
+<div class="gw-actions">
+<button class="gw-btn secondary" id="gw-back" type="button">← უკან</button>
+<button class="gw-btn" id="gw-next" type="button">შემდეგი →</button>
+</div>
+</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const overlay=$("#gw-overlay"),content=$("#gw-content");
+const msg=$("#gw-message"),bar=$("#gw-bar");
+const back=$("#gw-back"),next=$("#gw-next");
+const types=["კარ-ფანჯარა","მინის მოაჯირი","საშხაპე კაბინა","მინის ფასადი","მინის ტიხარი","სხვა"];
+let step=0,items=[],current={},contact={};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const field=(label,key,value="",type="text")=>`<label class="gw-field">${label}<input data-key="${key}" type="${type}" value="${esc(value)}"></label>`;
+function render(){
+msg.textContent="";
+bar.style.width=((step+1)/6*100)+"%";
+back.hidden=step===0;
+next.textContent=step===5?"შეკვეთის გაგზავნა ✓":"შემდეგი →";
+let html="";
+if(step===0){
+html=`<div class="gw-step active"><h3>აირჩიეთ კონსტრუქცია #${items.length+1}</h3><div class="gw-grid">${types.map(t=>`<button type="button" class="gw-choice ${current.type===t?"selected":""}" data-type="${t}">${t}</button>`).join("")}</div></div>`;
+}
+if(step===1){
+html=`<h3>ზომები და რაოდენობა</h3>${field("სიგანე (მმ)","width",current.width||"","number")}${field("სიმაღლე (მმ)","height",current.height||"","number")}${field("რაოდენობა","quantity",current.quantity||1,"number")}`;
+}
+if(step===2){
+html=`<h3>მახასიათებლები</h3>
+<label class="gw-field">პროფილის ტიპი<select data-key="profile">
+${["არ ვიცი","ალუმინი","მეტალოპლასტმასი","ჩარჩოს გარეშე"].map(x=>`<option ${current.profile===x?"selected":""}>${x}</option>`).join("")}
+</select></label>
+<label class="gw-field">ფერი<input data-key="color" value="${esc(current.color||"")}"></label>
+<label class="gw-field">მინის ტიპი<select data-key="glass">
+${["არ ვიცი","გამჭვირვალე","მუქი","მქრქალი","ენერგოეფექტური","ნაწრთობი"].map(x=>`<option ${current.glass===x?"selected":""}>${x}</option>`).join("")}
+</select></label>`;
+}
+if(step===3){
+html=`<h3>ფოტოები და შენიშვნა</h3>
+<label class="gw-field">ფოტოები ან ესკიზები<input id="gw-files" type="file" accept="image/*" multiple></label>
+<p>არჩეული ფოტოები: ${(current.files||[]).length}</p>
+<label class="gw-field">დამატებითი ინფორმაცია<textarea data-key="note">${esc(current.note||"")}</textarea></label>`;
+}
+if(step===4){
+html=`<h3>კონსტრუქცია მზადაა!</h3>
+<div class="gw-summary">${esc(current.type)}<br>${esc(current.width)} × ${esc(current.height)} მმ<br>რაოდენობა: ${esc(current.quantity)}</div>
+<p>გსურთ კიდევ ერთი კონსტრუქციის დამატება?</p>
+<div class="gw-grid">
+<button class="gw-choice" id="gw-add" type="button">＋ დიახ, დამატება</button>
+<button class="gw-choice" id="gw-done" type="button">✓ არა, დასრულება</button>
+</div>`;
+next.hidden=true;
+}else next.hidden=false;
+if(step===5){
+html=`<h3>შეკვეთის შეჯამება</h3>
+${items.map((x,i)=>`<div class="gw-summary"><strong>#${i+1} ${esc(x.type)}</strong><br>${esc(x.width)} × ${esc(x.height)} მმ · ${esc(x.quantity)} ცალი<br>${esc(x.profile||"")} · ${esc(x.color||"")}</div>`).join("")}
+<h3>საკონტაქტო ინფორმაცია</h3>
+${field("სახელი და გვარი","name",contact.name||"")}
+${field("ტელეფონი","phone",contact.phone||"","tel")}
+${field("ქალაქი","city",contact.city||"")}
+<label class="gw-field">მისამართი<textarea data-key="address">${esc(contact.address||"")}</textarea></label>`;
+}
+content.innerHTML=html;
+content.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{
+current.type=b.dataset.type;render();
+});
+content.querySelectorAll("[data-key]").forEach(el=>{
+el.oninput=()=>{(step===5?contact:current)[el.dataset.key]=el.value};
+});
+const files=$("#gw-files");
+if(files)files.onchange=()=>{current.files=[...files.files];render()};
+const add=$("#gw-add"),done=$("#gw-done");
+if(add)add.onclick=()=>{
+items.push({...current});
+current={};step=0;render();
+};
+if(done)done.onclick=()=>{
+items.push({...current});
+step=5;render();
+};
+}
+function validate(){
+if(step===0&&!current.type)return "აირჩიეთ კონსტრუქციის ტიპი";
+if(step===1&&(!(+current.width>0)||!(+current.height>0)||!(+current.quantity>0)))return "შეიყვანეთ სწორი ზომები და რაოდენობა";
+if(step===5){
+if(!contact.name?.trim())return "შეიყვანეთ სახელი";
+if(!/^\+?[0-9\s()-]{9,18}$/.test(contact.phone||""))return "შეიყვანეთ სწორი ტელეფონი";
+}
+return "";
+}
+next.onclick=()=>{
+const error=validate();
+if(error){msg.textContent=error;return}
+if(step===5){
+const order={customer:contact,constructions:items,createdAt:new Date().toISOString()};
+console.log("Order prepared:",{...order,constructions:items.map(({files,...x})=>({...x,fileCount:files?.length||0}))});
+msg.textContent="შეკვეთის სერვერზე გაგზავნა ჯერ არ არის დაკავშირებული.";
+return;
+}
+if(step===3){step=4;render();return}
+step++;render();
+};
+back.onclick=()=>{
+if(step===5){
+current=items.pop()||{};
+step=4;
+}else if(step>0)step--;
+render();
+};
+function close(){overlay.classList.remove("open");document.body.style.overflow=""}
+$("#gw-open").onclick=()=>{overlay.classList.add("open");document.body.style.overflow="hidden";render()};
+$("#gw-close").onclick=close;
+overlay.onclick=e=>{if(e.target===overlay)close()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))close()});
+render();
+})();
+</script>
+
+<body>
+<div class="topline"><div class="wrap"><span>თანამედროვე არქიტექტურული სისტემები</span><span class="top-extra">თბილისი &nbsp;·&nbsp; ბათუმი &nbsp;&nbsp; | &nbsp;&nbsp; <a href="tel:+995598143838">598 14 38 38</a></span></div></div>
+<header><div class="wrap nav"><a class="brand" href="#home"><img class="brand-logo" src="assets/v2-mark.svg" alt="გარანტი ჯგუფის ლოგო"><span>GARANTI<small>GROUP</small></span></a><button class="menu" aria-label="მენიუ" aria-expanded="false" onclick="const n=document.querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button><nav class="links"><a href="#home">მთავარი</a><a href="#services">მომსახურება</a><a href="#about">ჩვენ შესახებ</a><a href="#projects">პროექტები</a><a href="#contact">კონტაქტი</a><a class="nav-cta" href="#contact">მოგვწერეთ ↗</a></nav>
+<details id="site-language" class="site-language">
+  <summary aria-label="ენა"><span class="site-flag" data-flag="ka" aria-hidden="true"><small>✚ ✚<br>✚ ✚</small></span><span id="current-language" lang="ka">ქართული</span><span class="language-chevron" aria-hidden="true"></span></summary>
+  <div class="language-options">
+    <button type="button" data-language="ka" lang="ka" aria-pressed="true"><span class="site-flag" data-flag="ka" aria-hidden="true"><small>✚ ✚<br>✚ ✚</small></span>ქართული</button>
+    <button type="button" data-language="ru" lang="ru" aria-pressed="false"><span class="site-flag" data-flag="ru" aria-hidden="true"></span>Русский</button>
+    <button type="button" data-language="en" lang="en" aria-pressed="false"><span class="site-flag" data-flag="en" aria-hidden="true"></span>English</button>
+  </div>
+</details></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-content"><div class="eyebrow" data-cms-key="v2-eyebrow">ALUMINIUM | GLASS | METALPLASTIC</div><h1 data-cms-key="v2-headline">სივრცე, რომელიც<br>შენს <span>ხედვას ასახავს</span></h1><p>ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციები — თანამედროვე არქიტექტურისთვის შექმნილი გადაწყვეტილებები.</p><div class="actions"><a class="btn btn-gold" data-cms-key="v2-order-label" data-cms-link="v2-order-link" href="#order">შეკვეთა <span>→</span></a><a class="btn btn-outline" data-cms-key="v2-projects-label" href="#projects">პროექტები</a></div></div><div class="hero-note">GARANTI GROUP&nbsp; — &nbsp;ARCHITECTURAL SYSTEMS</div></section>
+<div class="stats"><div class="wrap stats-grid"><div class="stat"><strong>18K+</strong><span>გამომწერი Facebook-ზე</span></div><div class="stat"><strong>2</strong><span>ქალაქი — თბილისი და ბათუმი</span></div><div class="stat"><strong>100%</strong><span>რეკომენდაცია · 6 შეფასება</span></div><div class="stat"><strong>360°</strong><span>გადაწყვეტილება თქვენი სივრცისთვის</span></div></div></div>
+<section class="services" id="services"><div class="wrap"><div class="section-head"><div><div class="kicker">რას გთავაზობთ</div><h2>სისტემები ყველა<br>სივრცისთვის</h2></div><p>ფუნქციური და ესთეტიკური კონსტრუქციები საცხოვრებელი, კომერციული და საზოგადოებრივი სივრცეებისთვის.</p></div><div class="service-grid">
+<article class="service"><span class="num">01 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="26" rx="1"/><path d="M16 3v26M5 16h22"/></svg></div><h3>ალუმინის კარ-ფანჯარა</h3><p>თანამედროვე პროფილები და ინდივიდუალურ არქიტექტურაზე მორგებული გადაწყვეტილებები.</p></article>
+<article class="service"><span class="num">02 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24"/><path d="M11 4v24M21 4v24M3 16h26"/></svg></div><h3>მინის კონსტრუქციები</h3><p>მინის ტიხრები, კარები და დიდი მინის ზედაპირები ღია და ნათელი გარემოსთვის.</p></article>
+<article class="service"><span class="num">03 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><rect x="4" y="3" width="24" height="26"/><path d="M4 11h24M4 20h24M16 3v26"/></svg></div><h3>მეტალოპლასტმასის სისტემები</h3><p>კარ-ფანჯრის პრაქტიკული სისტემები საცხოვრებელი და კომერციული ობიექტებისთვის.</p></article>
+<article class="service"><span class="num">04 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><path d="M4 28V5h24v23M4 13h24M4 21h24M12 5v23M21 5v23"/></svg></div><h3>ფასადები და ატრიუმები</h3><p>საფასადე და კარფანჯრის სისტემები, მინისა და ალუმინის არქიტექტურული გადაწყვეტები.</p></article>
+<article class="service"><span class="num">05 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><path d="M4 7h24M4 12h24M4 17h24M4 22h24M4 27h24M7 4v24M13 4v24M19 4v24M25 4v24"/></svg></div><h3>ჟალუზები და ფარდა-სისტემები</h3><p>გარე დამცავი ჟალუზები და ვერტიკალური ფარდა-ჟალუზები კომფორტისა და პრივატულობისთვის.</p></article>
+<article class="service"><span class="num">06 / 06</span><div class="service-icon"><svg viewBox="0 0 32 32"><path d="M3 25h26M6 25V9h20v16M6 14h20M16 9v16M3 29h26"/></svg></div><h3>მინის მოაჯირები</h3><p>მსუბუქი ვიზუალის მინისა და ალუმინის მოაჯირები აივნებისა და კიბეებისთვის.</p></article>
+</div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div class="visual"><div class="tower"></div><div class="slab"></div><div class="visual-tag"><strong>GARANTI GROUP</strong><span>თანამედროვე სივრცეების გადაწყვეტა</span></div></div><div class="about-copy"><div class="kicker">ჩვენ შესახებ</div><h2>იდეიდან — დასრულებულ კონსტრუქციამდე</h2><p>გარანტი ჯგუფი მუშაობს ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციების მიმართულებით. კომპანიის პროექტები მოიცავს საცხოვრებელ სახლებს, კომერციულ ობიექტებსა და საზოგადოებრივ სივრცეებს.</p><p>ჩვენი მიზანია არქიტექტურული ჩანაფიქრის ფუნქციურ და ესთეტიკურ გადაწყვეტად ქცევა, მასალებისა და დეტალების გააზრებული შერჩევით.</p><ul class="ticks"><li>თანამედროვე სისტემები</li><li>ინდივიდუალური მიდგომა</li><li>საცხოვრებელი ობიექტები</li><li>კომერციული პროექტები</li></ul><a class="btn btn-gold" style="background:#17445c;color:white" href="#contact">დაგვიკავშირდით ↗</a></div></div></section>
+<section class="projects" id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">შერჩეული ნამუშევრები</div><h2 data-cms-key="v2-projects-title">ჩვენი პროექტები</h2></div><p data-cms-key="v2-projects-description">პროექტები და არქიტექტურული შთაგონება.</p></div><div class="project-grid" hidden></div><div hidden aria-hidden="true"><h3 data-cms-key="v2-card-0"></h3><h3 data-cms-key="v2-card-1"></h3><h3 data-cms-key="v2-card-2"></h3><h3 data-cms-key="v2-card-3"></h3><h3 data-cms-key="v2-card-4"></h3></div><p class="project-empty" id="projects-empty">რეალური პროექტები დაემატება მალე.</p></div></section>
+<section class="brand-section"><div class="wrap"><div class="section-head"><div><div class="kicker">სანდო სისტემები</div><h2>ტექნოლოგია და<br>მასალები</h2></div><p>გარანტი ჯგუფის გვერდზე წარმოდგენილია გერმანული REHAU-ს პრემიუმ კლასის პროფილები.</p></div><div class="brand-row"><div class="brand-chip">REHAU<small>GERMAN QUALITY</small></div><p class="brand-copy">REHAU-ს პროფილები გამოიყენება სხვადასხვა ტიპის კარ-ფანჯრის სისტემებში. კონკრეტული პროექტისთვის შესაბამისი გადაწყვეტის შესარჩევად დაგვიკავშირდით.</p><div class="brand-chip">ALUMINIUM<small>GLASS SYSTEMS</small></div><div class="brand-chip">PVC<small>WINDOW SYSTEMS</small></div></div></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="contact-card"><div class="contact-copy"><div class="kicker">დაგვიკავშირდით</div><h2>მოდით, ერთად<br>შევქმნათ თქვენი სივრცე</h2><p>მოგვიყევით თქვენს პროექტზე და დაგვიკავშირდით კონსულტაციისთვის.</p><div class="contact-actions"><a class="btn btn-gold" href="tel:+995598143838">დარეკვა ↗</a><a class="btn btn-outline" href="mailto:info@garantigroup.ge">ელფოსტის გაგზავნა ↗</a></div></div><div class="contact-info"><div class="info"><span class="info-icon">☎</span><div><small>ტელეფონი</small><strong><a href="tel:+995598143838">598 14 38 38</a></strong></div></div><div class="info"><span class="info-icon">✉</span><div><small>ელფოსტა</small><strong><a href="mailto:info@garantigroup.ge">info@garantigroup.ge</a></strong></div></div><div class="info"><span class="info-icon">⌖</span><div><small>მდებარეობა</small><strong>თბილისი · ბათუმი</strong></div></div><div class="info"><span class="info-icon">f</span><div><small>Facebook</small><strong><a href="https://www.facebook.com/garantigroup.ge" target="_blank" rel="noopener">გარანტი ჯგუფი ↗</a></strong></div></div></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 <b>გარანტი ჯგუფი</b> · ყველა უფლება დაცულია</span><div class="foot-links"><a href="#services">მომსახურება</a><a href="#projects">პროექტები</a><a href="#contact">კონტაქტი</a></div><span>Made with care.</span></div></footer>
+<script>document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));</script>
+
+<link rel="stylesheet" href="chat-widget.css?v=ai-20261027"><div id="gg-chat-teaser">გამარჯობა! 👋<br>კითხვა გაქვთ? მოგვწერეთ AI ასისტენტს.<button id="gg-teaser-close" type="button" aria-label="მისალმების დამალვა">×</button></div>
+<button id="gg-chat-toggle" type="button" aria-label="AI ასისტენტის გახსნა" aria-controls="gg-chat-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> AI ასისტენტი</button>
+<section id="gg-chat-panel" aria-label="AI ჩატი" aria-hidden="true"><div class="gg-chat-head"><div><strong>გარანტი ჯგუფი · AI ასისტენტი</strong><small>რით შეგვიძლია დაგეხმაროთ?</small></div><button class="gg-chat-close" type="button" aria-label="დახურვა">×</button></div><div id="gg-chat-messages" role="log" aria-live="polite"><div class="gg-bubble gg-bot">გამარჯობა! 👋 დაგეხმარებით ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციების შესახებ კითხვებზე.</div></div><div class="gg-chat-quick"><button type="button" data-question="რა მომსახურებას სთავაზობთ მომხმარებლებს?">მომსახურება</button><button type="button" data-question="როგორ მივიღო ფასის შეთავაზება?">ფასის შეთავაზება</button><button type="button" data-question="როგორ დაგიკავშირდეთ?">კონტაქტი</button></div><form class="gg-chat-form" id="gg-chat-form"><input id="gg-chat-input" maxlength="1500" autocomplete="off" placeholder="დაწერეთ შეკითხვა..." aria-label="შეტყობინება" required><button id="gg-chat-send" type="submit">➤</button></form><div class="gg-chat-foot"><span id="gg-inquiry-status" role="status"></span><br>კომერციული მოთხოვნის მიმოწერა და მითითებული ტელეფონი გადაეცემა კომპანიის ადმინისტრატორს.<br>AI-ის პასუხები გადაამოწმეთ კონსულტანტთან · <button type="button" id="gg-chat-reset">თავიდან დაწყება</button></div></section>
+<script src="chat-widget.js?v=ai-20261027" defer></script>
+<script src="site-config.js?v=order-photo-retry-20261203"></script><script src="upgrade.js?v=order-photo-retry-20261203" defer></script>
+
+<style id="hero-layout">
+@media (min-width:651px){
+  #home.hero{height:auto;padding-bottom:32px}
+  #home .actions{flex-wrap:wrap}
+}
+</style>
+
+<style id="gg-wizard-style">
+#gw-open,#gw-overlay{display:none!important}
+body.gg-wizard-open #gg-chat-toggle,body.gg-wizard-open #gg-chat-panel{display:none!important}
+#order.gg-wizard-modal{--wiz-bg:#081721;--wiz-panel:#0d202c;--wiz-panel-2:#122936;--wiz-line:#28414e;--wiz-text:#eff4f4;--wiz-muted:#9caeb7;--wiz-gold:#d9b875;position:fixed!important;inset:0!important;z-index:9998!important;display:none!important;align-items:center;justify-content:center;padding:16px!important;background:rgb(3 11 16 / 82%)!important;backdrop-filter:blur(9px);overflow:auto;color:var(--wiz-text)!important}
+#order.gg-wizard-modal.gg-open{display:flex!important}
+#order.gg-wizard-modal>.wrap{background:radial-gradient(ellipse at 90% 0%,#183443 0,transparent 36%),linear-gradient(145deg,#0d202c,#081721 74%);border:1px solid #39515d;max-width:720px;width:100%;max-height:94dvh;overflow:auto;border-radius:20px;padding:24px!important;position:relative;box-shadow:0 30px 95px #000b}
+#order.gg-wizard-modal>.wrap>.kicker{color:var(--wiz-gold);font-size:9px;letter-spacing:.18em;margin-bottom:6px}
+#order.gg-wizard-modal>.wrap>h2{color:var(--wiz-text);font-size:17px;letter-spacing:-.03em;margin:0 45px 4px 0}
+#order.gg-wizard-modal>.wrap>p.gg-note:not(#connection-note){display:none;color:var(--wiz-muted);font-size:12px;line-height:1.65;margin:0 0 12px;max-width:62ch}
+#order.gg-wizard-modal #gg-wizard-heading{color:var(--wiz-text);font-size:18px;letter-spacing:-.025em;margin:0 0 12px}
+#order.gg-wizard-modal .gg-form{max-width:none;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#order.gg-wizard-modal .gg-item{border:0;padding:0;margin:0}
+#order.gg-wizard-modal .gg-item legend{display:none;color:var(--wiz-muted);font-weight:700;margin-bottom:14px}
+#order.gg-wizard-modal .gg-wizard-hidden{display:none!important}
+#order.gg-wizard-modal .gg-wizard-controls{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding:13px 0 0;border-top:1px solid var(--wiz-line);background:linear-gradient(180deg,transparent,#0b1c27 28%)}
+#order.gg-wizard-modal .gg-wizard-controls button,.gg-wizard-launch{border:1px solid #e2c486;border-radius:10px;padding:12px 20px;background:linear-gradient(135deg,#e7cb8c,#c9a25d);color:#192023;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #0003}
+#order.gg-wizard-modal .gg-wizard-controls button:disabled{opacity:.45;cursor:not-allowed}
+#order.gg-wizard-modal .gg-wizard-controls .gg-back{background:#102632;color:#d7e0e2;border-color:#34505e;box-shadow:none}
+#order.gg-wizard-modal #gg-wizard-counter{color:var(--wiz-muted);font-size:12px;font-variant-numeric:tabular-nums}
+#order.gg-wizard-modal .gg-wizard-close{position:absolute;right:22px;top:22px;border:1px solid #35505d;background:#102632;color:#f1f4f4;border-radius:50%;height:38px;width:38px;font-size:24px;cursor:pointer}
+#order.gg-wizard-modal .gg-wizard-progress{height:5px;background:#203743;border-radius:9px;overflow:hidden;margin:12px 0 15px}
+#order.gg-wizard-modal .gg-wizard-progress>div{height:100%;background:linear-gradient(90deg,#c29c5b,#f0d69a);transition:width .25s}
+#order.gg-wizard-modal #add-item,#order.gg-wizard-modal #download-order,#order.gg-wizard-modal [type=submit]{display:none!important}
+#order.gg-wizard-modal .gg-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px}
+#order.gg-wizard-modal .gg-fields label{min-width:0;color:#b3c1c7;font-size:12px;line-height:1.5}
+#order.gg-wizard-modal input,#order.gg-wizard-modal select,#order.gg-wizard-modal textarea{max-width:100%;width:100%;padding:12px 13px;border:1px solid #304956;border-radius:9px;background:#091923;color:#eff4f4;font:inherit;box-shadow:none}
+#order.gg-wizard-modal input:focus,#order.gg-wizard-modal select:focus,#order.gg-wizard-modal textarea:focus{outline:2px solid #d9b875;outline-offset:1px;border-color:#d9b875}
+#order.gg-wizard-modal input::placeholder,#order.gg-wizard-modal textarea::placeholder{color:#748994}
+#order.gg-wizard-modal .gg-wizard-native-select{display:none!important}
+#order.gg-wizard-modal .gg-item .gg-fields>label:first-child{font-size:0}
+#order.gg-wizard-modal .gg-type-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:4px}
+#order.gg-wizard-modal .gg-type-choice{display:flex;min-width:0;min-height:78px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px!important;text-align:left;background:#0d202c!important;border:1px solid #2e4754!important;border-radius:10px!important;color:#c7d2d6!important;box-shadow:none!important;font-size:11px;line-height:1.3}
+#order.gg-wizard-modal .gg-type-choice:hover{background:#132b38!important;border-color:#8c7449!important}
+#order.gg-wizard-modal .gg-type-choice.selected{border-color:var(--wiz-gold)!important;background:linear-gradient(145deg,#1b3038,#13242c)!important;color:#f4e7c9!important;box-shadow:inset 0 0 0 1px #d9b87533!important}
+#order.gg-wizard-modal .gg-type-icon{display:grid;width:28px;height:28px;place-items:center;border:1px solid #52616a;border-radius:8px;color:var(--wiz-gold);font-size:15px}
+#order.gg-wizard-modal .gg-type-choice.selected .gg-type-icon{border-color:#d9b875;color:#f1d79c}
+#order.gg-wizard-modal .gg-preview{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#order.gg-wizard-modal .gg-preview img{width:82px;height:66px;object-fit:cover;border:1px solid #38515d;border-radius:8px}
+#order.gg-wizard-modal input[type=file]::file-selector-button{margin-right:12px;padding:9px 12px;border:1px solid #475b64;border-radius:7px;background:#162c37;color:#e6d09e;cursor:pointer}
+#order.gg-wizard-modal .gg-consent{display:flex!important;align-items:flex-start;gap:9px;color:#aab9bf;font-size:11px;line-height:1.6;margin:16px 0}
+#order.gg-wizard-modal .gg-consent[hidden]{display:none!important}
+#order.gg-wizard-modal .gg-consent input{width:auto;accent-color:#d8b675;margin-top:3px}
+#order.gg-wizard-modal #connection-note,#order.gg-wizard-modal #order-status{color:#9fb1ba;font-size:12px;line-height:1.6}
+#order.gg-wizard-modal #order-status:not(:empty){padding:10px 12px;border:1px solid #315145;border-radius:8px;background:#102821;color:#a9dfc1}
+#order.gg-wizard-modal #gg-wizard-summary{margin-top:13px}
+#order.gg-wizard-modal #gg-wizard-summary>h3{color:#d9b875;font-size:12px;letter-spacing:.04em}
+#order.gg-wizard-modal .gg-wizard-summary-row{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;margin:8px 0;background:#0c1c27;border:1px solid #263e4b;border-radius:9px;color:#c4d0d4;font-size:12px}
+#order.gg-wizard-modal .gg-wizard-summary-row strong{color:#f0e3c4}
+#order.gg-wizard-modal .gg-wizard-choice-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+#order.gg-wizard-modal .gg-wizard-choice-actions .gg-wizard-launch{margin:0}
+#order.gg-wizard-modal .gg-wizard-choice-actions .gg-wizard-secondary{background:#102632;border-color:#34505e;color:#d7e0e2;box-shadow:none}
+#order.gg-wizard-modal .gg-item button:not(.gg-type-choice){background:#172d38;color:#c7d3d7;border:1px solid #314c58;border-radius:8px;padding:8px 12px;box-shadow:none}
+.gg-wizard-launch{display:inline-block;margin-top:12px}
+@media(max-width:600px){#order.gg-wizard-modal{padding:8px!important}#order.gg-wizard-modal>.wrap{max-height:calc(100dvh - 16px);padding:21px 15px!important;border-radius:16px}#order.gg-wizard-modal .gg-fields{grid-template-columns:1fr}#order.gg-wizard-modal .gg-type-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#order.gg-wizard-modal .gg-type-choice{min-height:72px;padding:10px!important}#order.gg-wizard-modal #gg-wizard-heading{font-size:17px}}
+/* Screenshot-matched order step: cinematic rail, segmented progress and photo choices. */
+#order.gg-wizard-modal{padding:0!important;overflow:hidden}
+#order.gg-wizard-modal>.wrap{width:min(100%,820px);max-width:820px;height:min(714px,100dvh);min-height:min(620px,100dvh);max-height:100dvh;padding:25px 24px 18px 174px!important;border-radius:12px;overflow:auto;scrollbar-width:thin;scrollbar-color:#344b58 transparent}
+#order.gg-wizard-modal>.wrap::before{content:"";position:absolute;z-index:0;inset:0 auto 0 0;width:150px;border-radius:11px 0 0 11px;background:linear-gradient(0deg,#03121dec 0%,#06162283 38%,#06162220 78%),url("assets/v2-hero.webp") center/cover no-repeat}
+#order.gg-wizard-modal>.wrap::after{content:"სანდო\A ხარისხი\A თანამედროვე\A სისტემებისთვის";white-space:pre;position:absolute;z-index:1;left:16px;bottom:79px;color:#d0d9dc;font-size:17px;line-height:1.42;font-weight:600;text-shadow:0 2px 12px #000}
+#order.gg-wizard-modal>.wrap>.kicker,#order.gg-wizard-modal>.wrap>h2,#order.gg-wizard-modal>.wrap>p.gg-note:not(#connection-note){display:none!important}
+#order.gg-wizard-modal .gg-wizard-close{z-index:5;left:12px;right:auto;top:13px;width:32px;height:32px;background:#081923b8;border-color:#47606d;font-size:21px}
+header .nav{gap:clamp(10px,1.5vw,24px)}
+header .links{min-width:0;gap:clamp(12px,2vw,30px)}
+header .links .nav-cta{padding-inline:clamp(12px,1.7vw,28px)}
+.site-language{flex:none;position:relative;color:#f3f5f6;font-size:13px;white-space:nowrap}
+.site-language summary,.site-language button{font:inherit;display:flex;align-items:center;gap:9px;color:inherit;cursor:pointer}
+.site-language summary{list-style:none;padding:10px 11px;border:1px solid #cfbd9a;border-radius:8px;background:#0b161def}
+.site-language summary::-webkit-details-marker{display:none}
+.language-chevron{width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 2px 3px 3px}
+.site-language[open] .language-chevron{transform:rotate(225deg);margin-top:6px}
+.language-options{position:absolute;z-index:2;top:calc(100% + 6px);right:0;min-width:151px;padding:5px;background:#101a23;border:1px solid #52616b;border-radius:9px;box-shadow:0 12px 32px #0006}
+.site-language button{border:0;background:none;width:100%;text-align:left;padding:8px;border-radius:5px;min-height:36px}
+.site-language button:hover,.site-language button:focus-visible{background:#253541}
+.site-language button[aria-pressed="true"]{color:#e4bd7c}
+.site-language button[aria-pressed="true"]::after{content:"✓";margin-left:auto}
+.site-flag{flex:none;width:19px;height:13px;border-radius:2px;overflow:hidden;position:relative;display:grid;place-content:center}
+.site-flag[data-flag="ka"]{background:linear-gradient(90deg,transparent 43%,#da291c 43% 57%,transparent 57%),linear-gradient(transparent 40%,#da291c 40% 60%,transparent 60%),white;color:#da291c}
+.site-flag[data-flag="ka"] small{position:absolute;inset:0;text-align:center;font:5px/6.5px Arial,sans-serif;word-spacing:5px}
+.site-flag[data-flag="ru"]{background:linear-gradient(white 33.33%,#0039a6 33.33% 66.67%,#d52b1e 66.67%)}
+.site-flag[data-flag="en"]{background:linear-gradient(90deg,transparent 43%,#c8102e 43% 57%,transparent 57%),linear-gradient(transparent 38%,#c8102e 38% 62%,transparent 62%),linear-gradient(90deg,transparent 37%,white 37% 63%,transparent 63%),linear-gradient(transparent 30%,white 30% 70%,transparent 70%),linear-gradient(34deg,transparent 43%,white 43% 47%,#c8102e 47% 53%,white 53% 57%,transparent 57%),linear-gradient(-34deg,transparent 43%,white 43% 47%,#c8102e 47% 53%,white 53% 57%,transparent 57%),#012169}
+@media(max-width:1000px) and (min-width:651px){
+ header .links a{font-size:12px}
+ header .links .nav-cta{padding-inline:10px}
+ header .nav{gap:10px}
+ header .brand{min-width:0}
+}
+@media(max-width:790px) and (min-width:651px){header .links .nav-cta{display:none}}
+@media(max-width:650px){
+ header .nav{justify-content:flex-start;gap:9px}
+ header .brand{margin-right:auto}
+ header .brand>span{font-size:clamp(15px,4.4vw,22px)}
+ header .brand small{font-size:clamp(13px,4vw,20px)}
+ header .brand-logo{width:34px}
+ header .menu{width:30px}
+ header .links{gap:0}
+ .site-language summary{padding:8px 7px;font-size:12px}
+}
+#order.gg-wizard-modal[lang="en"]>.wrap::after{content:"Reliable\A quality for\A modern\A systems"}
+#order.gg-wizard-modal[lang="ru"]>.wrap::after{content:"Качество\A для\A современных\A систем"}
+#order.gg-wizard-modal .gg-wizard-progress{height:auto;display:grid;grid-template-columns:46px minmax(70px,1fr) auto;align-items:center;gap:16px;overflow:visible;margin:0 0 22px;padding:0;background:transparent;border-radius:0}
+#order.gg-wizard-modal .gg-wizard-stepbadge{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f3d18a,#c99e55);color:#13202a;font-size:15px;font-weight:800;box-shadow:0 0 0 3px #e8c98024}
+#order.gg-wizard-modal .gg-wizard-track{height:18px;position:relative;display:flex;align-items:center;justify-content:space-between}
+#order.gg-wizard-modal .gg-wizard-progress>.gg-wizard-track{height:18px;background:transparent;border-radius:0;overflow:visible}
+#order.gg-wizard-modal .gg-wizard-track::before,#order.gg-wizard-modal .gg-wizard-fill{content:"";position:absolute;left:0;right:0;top:8px;height:2px;border-radius:2px;background:#33434e}
+#order.gg-wizard-modal .gg-wizard-fill{right:auto;background:linear-gradient(90deg,#e0b45e,#f4d493);transition:width .25s}
+#order.gg-wizard-modal .gg-wizard-track i{position:relative;z-index:1;display:block;width:7px;height:7px;border-radius:50%;background:#40515c;border:1px solid #1c2b34}
+#order.gg-wizard-modal .gg-wizard-track i.active{background:#eac477;box-shadow:0 0 0 2px #eac47735}
+#order.gg-wizard-modal .gg-wizard-stepname{color:#bec8cc;font-size:13px;white-space:nowrap}
+#order.gg-wizard-modal .gg-wizard-stepname{max-width:175px;overflow:hidden;text-overflow:ellipsis}
+#order.gg-wizard-modal #gg-wizard-heading{font-size:27px;line-height:1.3;margin:0 0 7px;color:#f0f4f5}
+#order.gg-wizard-modal .gg-wizard-subtitle{margin:0 0 20px;color:#a9b7bd;font-size:17px;line-height:1.5}
+#order.gg-wizard-modal .gg-wizard-controls{margin-top:17px;padding-top:0;border-top:0;background:none}
+#order.gg-wizard-modal .gg-wizard-controls button{min-width:120px;padding:11px 18px;border-radius:9px;font-size:15px}
+#order.gg-wizard-modal .gg-wizard-controls .gg-back{background:transparent;color:#c2cdd2;border-color:#806744}
+#order.gg-wizard-modal #gg-wizard-counter{display:none}
+#order.gg-wizard-modal .gg-type-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:0}
+#order.gg-wizard-modal .gg-item .gg-fields>label:first-child{grid-column:1/-1}
+#order.gg-wizard-modal .gg-type-choice{position:relative;display:block;height:204px;min-height:204px;padding:0!important;overflow:hidden;text-align:center;background:#0c1c28!important;border:1px solid #344654!important;border-radius:12px!important;color:#f0f3f4!important;font-size:16px;line-height:1.25;box-shadow:none!important;isolation:isolate}
+#order.gg-wizard-modal .gg-type-choice:hover{border-color:#a99062!important;transform:translateY(-1px)}
+#order.gg-wizard-modal .gg-type-choice.selected{border:2px solid #e1bd75!important;color:#fff0ce!important;box-shadow:0 0 0 1px #e4c37865,inset 0 0 0 1px #e4c37865!important}
+#order.gg-wizard-modal .gg-type-photo{position:absolute;z-index:0;inset:0;background-image:linear-gradient(0deg,#07131ee8 0%,#07131e72 30%,transparent 65%),url("assets/order-type-sprite.png");background-repeat:no-repeat;background-size:340% 200%;transition:transform .35s;}
+#order.gg-wizard-modal .gg-type-choice:hover .gg-type-photo{transform:scale(1.035)}
+#order.gg-wizard-modal .gg-type-choice:nth-child(1) .gg-type-photo{background-position:0 0}
+#order.gg-wizard-modal .gg-type-choice:nth-child(2) .gg-type-photo{background-position:47% 0}
+#order.gg-wizard-modal .gg-type-choice:nth-child(3) .gg-type-photo{background-position:94% 0}
+#order.gg-wizard-modal .gg-type-choice:nth-child(4) .gg-type-photo{background-position:0 100%}
+#order.gg-wizard-modal .gg-type-choice:nth-child(5) .gg-type-photo{background-position:47% 100%}
+#order.gg-wizard-modal .gg-type-choice:nth-child(6) .gg-type-photo{background-position:94% 100%}
+#order.gg-wizard-modal .gg-type-label{position:absolute;inset:auto 7px 12px;z-index:1;text-shadow:0 2px 5px #000;font-weight:700}
+#order.gg-wizard-modal .gg-type-check{position:absolute;z-index:2;right:8px;top:8px;width:23px;height:23px;display:none;place-items:center;border-radius:50%;background:#efc778;color:#14202a;font-size:15px;font-weight:900}
+#order.gg-wizard-modal .gg-type-choice.selected .gg-type-check{display:grid}
+#order.gg-wizard-modal .gg-type-choice:nth-child(6) .gg-type-photo{background-image:linear-gradient(#0715238c,#0715238c),url("assets/order-type-sprite.png")}
+#order.gg-wizard-modal .gg-wizard-controls .gg-next{min-width:176px}
+@media(max-width:680px){
+ #order.gg-wizard-modal>.wrap{width:100%;height:100dvh;min-height:0;padding:142px 16px 16px!important;border-radius:0}
+ #order.gg-wizard-modal>.wrap::before{inset:0 0 auto;height:122px;width:auto;border-radius:0;background-position:center 45%}
+ #order.gg-wizard-modal>.wrap::after{display:none}
+ #order.gg-wizard-modal .gg-wizard-close{top:14px;left:auto;right:14px}
+ #order.gg-wizard-modal .gg-wizard-stepname{display:none}
+ #order.gg-wizard-modal .gg-wizard-progress{grid-template-columns:42px minmax(45px,1fr);gap:10px;margin-bottom:16px}
+ #order.gg-wizard-modal .gg-wizard-stepbadge{width:42px;height:42px;font-size:13px}
+ #order.gg-wizard-modal #gg-wizard-heading{font-size:21px;margin-bottom:5px}
+ #order.gg-wizard-modal .gg-wizard-subtitle{font-size:14px;margin-bottom:14px}
+ #order.gg-wizard-modal .gg-type-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #order.gg-wizard-modal .gg-type-choice{height:150px;min-height:150px;font-size:13px}
+ #order.gg-wizard-modal .gg-wizard-controls{position:sticky;bottom:0;margin-top:14px;padding:12px 0 5px;background:linear-gradient(180deg,transparent,#081721 20%)}
+ #order.gg-wizard-modal .gg-wizard-controls button{min-width:98px;padding:10px 14px;font-size:13px}
+ #order.gg-wizard-modal .gg-wizard-controls .gg-next{min-width:130px}
+}
+</style>
+<script id="gg-wizard-integration">
+(()=>{let ready=false,step=0,selected=0,sending=false,completed=false;
+const q=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>[...p.querySelectorAll(s)];
+const translations=new Map([
+ ['ენა','Language','Язык'],
+ ['შეკვეთის კონფიგურატორი','Order configurator','Конфигуратор заказа'],
+ ['დახურვა','Close','Закрыть'],
+ ['← უკან','← Back','← Назад'],
+ ['შემდეგი →','Next →','Далее →'],
+ ['შეკვეთის გაგზავნა ✓','Send order ✓','Отправить заказ ✓'],
+ ['იგზავნება…','Sending…','Отправка…'],
+ ['შეკვეთის დაწყება ↗','Start an order ↗','Оформить заказ ↗'],
+ ['კონსტრუქციის ტიპი','Construction type','Тип конструкции'],
+ ['კონსტრუქციის შერჩევა','Choose a construction','Выбор конструкции'],
+ ['აირჩიეთ კონსტრუქციის ტიპი','Choose the construction type','Выберите тип конструкции'],
+ ['აირჩიეთ თქვენთვის სასურველი ტიპი','Select the type you need','Выберите подходящий вариант'],
+ ['მიუთითეთ ზომები და რაოდენობა','Enter dimensions and quantity','Укажите размеры и количество'],
+ ['მიუთითეთ ზომები მილიმეტრებში','Enter the dimensions in millimetres','Укажите размеры в миллиметрах'],
+ ['მასალა და დამატებითი დეტალები','Material and additional details','Материал и дополнительные сведения'],
+ ['ფოტოები ან ესკიზები','Photos or sketches','Фотографии или эскизы'],
+ ['კიდევ ერთი კონსტრუქცია?','Add another construction?','Добавить ещё одну конструкцию?'],
+ ['საკონტაქტო ინფორმაცია','Contact information','Контактная информация'],
+ ['გააგრძელეთ შეკვეთის დეტალების შევსება','Continue filling in your order details','Продолжите заполнять данные заказа'],
+ ['შეკვეთის კონსტრუქციები','Items in your order','Конструкции в заказе'],
+ ['გსურთ კიდევ ერთი კონსტრუქციის დამატება?','Would you like to add another construction?','Хотите добавить ещё одну конструкцию?'],
+ ['＋ დიახ, დამატება','＋ Yes, add another','＋ Да, добавить'],
+ ['არა, დასრულება →','No, continue →','Нет, продолжить →'],
+ ['მმ','mm','мм'],
+ ['ცალი','pcs','шт.'],
+ ['სახელი, გვარი: *','First and last name: *','Имя, фамилия: *'],
+ ['ტელეფონი *','Phone *','Телефон *'],
+ ['ქალაქი / მისამართი','City / address','Город / адрес'],
+ ['დამატებითი ინფორმაცია','Additional information','Дополнительная информация'],
+ ['ვეთანხმები საკონტაქტო ინფორმაციისა და ფოტოების დამუშავებას მხოლოდ შეთავაზების მოსამზადებლად. ნუ ატვირთავთ პირად დოკუმენტებს.','I agree to the use of my contact details and photos solely to prepare a quote. Please do not upload personal documents.','Я согласен на обработку контактных данных и фотографий только для подготовки предложения. Не загружайте личные документы.'],
+ ['ტიპი','Type','Тип'],
+ ['მასალა','Material','Материал'],
+ ['სიგანე (მმ) *','Width (mm) *','Ширина (мм) *'],
+ ['სიმაღლე (მმ) *','Height (mm) *','Высота (мм) *'],
+ ['რაოდენობა *','Quantity *','Количество *'],
+ ['ფოტოები (3-მდე, თითო 1.5 MB)','Photos (up to 3, 1.5 MB each)','Фотографии (до 3, по 1,5 МБ)'],
+ ['ფერი / მინა / გაღების ტიპი / მონტაჟი','Colour / glass / opening type / installation','Цвет / стекло / тип открывания / монтаж'],
+ ['კონსტრუქციის წაშლა','Remove construction','Удалить конструкцию'],
+ ['კარ-ფანჯარა','Doors and windows','Двери и окна'],
+ ['მინის მოაჯირი','Glass railing','Стеклянное ограждение'],
+ ['საშხაპე კაბინა','Shower enclosure','Душевая кабина'],
+ ['მინის ფასადი','Glass façade','Стеклянный фасад'],
+ ['მინის ტიხარი','Glass partition','Стеклянная перегородка'],
+ ['სხვა','Other','Другое'],
+ ['ფანჯარა','Window','Окно'],
+ ['კარი','Door','Дверь'],
+ ['ვიტრაჟი','Glazed façade','Витраж'],
+ ['მოაჯირი','Railing','Ограждение'],
+ ['ალუმინი','Aluminium','Алюминий'],
+ ['მინა','Glass','Стекло'],
+ ['ატვირთული ფოტო','Uploaded photo','Загруженная фотография'],
+ ['შეკვეთა შეინახება Firebase-ში. ფოტოები დაცულად აიტვირთება.','Your order will be saved in Firebase. Photos will be uploaded securely.','Заказ будет сохранён в Firebase. Фотографии будут загружены безопасно.'],
+ ['შეკვეთა შეინახება Firebase-ში. ფოტოების ონლაინ ატვირთვა ჯერ გამორთულია; ტექსტური შეკვეთის გაგზავნა შეგიძლიათ.','Your order will be saved in Firebase. Photo uploads are currently disabled. You can submit a text-only order.','Заказ будет сохранён в Firebase. Загрузка фотографий пока отключена. Заказ можно отправить без фотографий.'],
+ ['განაცხადი გაიგზავნება კომპანიის სერვერზე.','Your request will be sent to the company server.','Заявка будет отправлена на сервер компании.'],
+ ['ონლაინ გაგზავნა ჯერ არ არის გააქტიურებული. შეავსეთ და ჩამოტვირთეთ განაცხადი, შემდეგ დაუკავშირდით კომპანიას: 598 14 38 38.','Online submission is unavailable. Complete and download your request, then call 598 14 38 38.','Отправка онлайн недоступна. Заполните и скачайте заявку, затем позвоните по номеру 598 14 38 38.'],
+ ['განაცხადის ჩამოტვირთვა','Download request','Скачать заявку'],
+ ['ფოტოების ატვირთვა დროებით მიუწვდომელია. ტექსტური შეკვეთის გასაგზავნად დააჭირეთ „შემდეგი“.','Photo uploads are currently unavailable. Select Next to continue with a text-only order.','Загрузка фотографий временно недоступна. Нажмите «Далее», чтобы продолжить оформление заказа без фотографий.'],
+ ['შეკვეთა მიღებულია','Order received','Заказ принят'],
+ ['თქვენი მოთხოვნა გაიგზავნა. ჩვენი გუნდი დაგიკავშირდებათ.','Your request has been sent. Our team will contact you.','Ваша заявка отправлена. Наша команда свяжется с вами.'],
+ ['განაცხადი მიღებულია.','Request received.','Заявка принята.'],
+ ['მაქსიმუმ 3 ფოტო','Maximum 3 photos','Не более 3 фотографий'],
+ ['ფოტო: JPG, PNG ან WebP, მაქსიმუმ 1.5 MB','Use JPG, PNG or WebP, up to 1.5 MB per photo','Форматы JPG, PNG или WebP, до 1,5 МБ на фото'],
+ ['ფოტო ვერ წაიკითხა','Could not read the photo','Не удалось прочитать фотографию'],
+ ['კავშირის შეცდომა','Connection error','Ошибка соединения'],
+ ["თანამედროვე არქიტექტურული სისტემები", "Modern architectural systems", "Современные архитектурные системы"],
+ ["თბილისი", "Tbilisi", "Тбилиси"],
+ ["ბათუმი", "Batumi", "Батуми"],
+ ["თბილისი · ბათუმი", "Tbilisi · Batumi", "Тбилиси · Батуми"],
+ ["გარანტი ჯგუფის ლოგო", "Garanti Group logo", "Логотип Garanti Group"],
+ ["მენიუ", "Menu", "Меню"],
+ ["მთავარი", "Home", "Главная"],
+ ["მომსახურება", "Services", "Услуги"],
+ ["ჩვენ შესახებ", "About us", "О нас"],
+ ["პროექტები", "Projects", "Проекты"],
+ ["კონტაქტი", "Contact", "Контакты"],
+ ["მოგვწერეთ ↗", "Message us ↗", "Напишите нам ↗"],
+ ["შეკვეთა", "Order", "Заказ"],
+ ["შეკვეთა →", "Order →", "Заказ →"],
+ ["მართვა", "Admin", "Управление"],
+ ["სივრცე, რომელიც", "A space that", "Пространство, которое"],
+ ["შენს", "reflects your", "отражает ваше"],
+ ["ხედვას ასახავს", "vision", "видение"],
+ ["სივრცე, რომელიც შენს ხედვას ასახავს", "A space that reflects your vision", "Пространство, которое отражает ваше видение"],
+ ["ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციები — თანამედროვე არქიტექტურისთვის შექმნილი გადაწყვეტილებები.", "Aluminium, glass and uPVC systems for modern architecture.", "Алюминиевые, стеклянные и металлопластиковые конструкции для современной архитектуры."],
+ ["ხარისხი დეტალებში", "Quality in every detail", "Качество в деталях"],
+ ["თანამედროვე ტექნოლოგიები", "Modern technology", "Современные технологии"],
+ ["სანდოობა და გარანტია", "Reliability and warranty", "Надёжность и гарантия"],
+ ["პროფესიონალი გუნდი", "Professional team", "Профессиональная команда"],
+ ["გამომწერი Facebook-ზე", "Facebook followers", "Подписчики в Facebook"],
+ ["ქალაქი — თბილისი და ბათუმი", "Cities — Tbilisi and Batumi", "Города — Тбилиси и Батуми"],
+ ["რეკომენდაცია · 6 შეფასება", "Recommended · 6 reviews", "Рекомендуют · 6 отзывов"],
+ ["გადაწყვეტილება თქვენი სივრცისთვის", "Solutions for your space", "Решения для вашего пространства"],
+ ["რას გთავაზობთ", "What we offer", "Что мы предлагаем"],
+ ["სისტემები ყველა", "Systems for every", "Системы для любого"],
+ ["სივრცისთვის", "space", "пространства"],
+ ["სისტემები ყველა სივრცისთვის", "Systems for every space", "Системы для любого пространства"],
+ ["ფუნქციური და ესთეტიკური კონსტრუქციები საცხოვრებელი, კომერციული და საზოგადოებრივი სივრცეებისთვის.", "Functional, attractive systems for residential, commercial and public spaces.", "Функциональные и эстетичные конструкции для жилых, коммерческих и общественных пространств."],
+ ["ალუმინის კარ-ფანჯარა", "Aluminium windows and doors", "Алюминиевые окна и двери"],
+ ["თანამედროვე პროფილები და ინდივიდუალურ არქიტექტურაზე მორგებული გადაწყვეტილებები.", "Modern profiles and solutions tailored to your building.", "Современные профили и решения под архитектуру вашего здания."],
+ ["მინის კონსტრუქციები", "Glass systems", "Стеклянные конструкции"],
+ ["მინის ტიხრები, კარები და დიდი მინის ზედაპირები ღია და ნათელი გარემოსთვის.", "Glass partitions, doors and large glazed surfaces for open, bright interiors.", "Стеклянные перегородки, двери и большие остеклённые поверхности для светлых пространств."],
+ ["მეტალოპლასტმასის სისტემები", "uPVC systems", "Металлопластиковые системы"],
+ ["მეტალოპლასტმასის კარ-ფანჯარა", "uPVC windows and doors", "Металлопластиковые окна и двери"],
+ ["კარ-ფანჯრის პრაქტიკული სისტემები საცხოვრებელი და კომერციული ობიექტებისთვის.", "Practical window and door systems for residential and commercial properties.", "Практичные оконные и дверные системы для жилых и коммерческих объектов."],
+ ["ფასადები და ატრიუმები", "Façades and atriums", "Фасады и атриумы"],
+ ["საფასადე და კარფანჯრის სისტემები, მინისა და ალუმინის არქიტექტურული გადაწყვეტები.", "Façade, window and door systems in glass and aluminium.", "Фасадные, оконные и дверные системы из стекла и алюминия."],
+ ["ჟალუზები და ფარდა-სისტემები", "Blinds and shading systems", "Жалюзи и солнцезащитные системы"],
+ ["გარე დამცავი ჟალუზები და ვერტიკალური ფარდა-ჟალუზები კომფორტისა და პრივატულობისთვის.", "Exterior protective shutters and vertical blinds for comfort and privacy.", "Наружные защитные рольставни и вертикальные жалюзи для комфорта и приватности."],
+ ["მინის მოაჯირები", "Glass railings", "Стеклянные ограждения"],
+ ["მსუბუქი ვიზუალის მინისა და ალუმინის მოაჯირები აივნებისა და კიბეებისთვის.", "Slim glass and aluminium railings for balconies and stairs.", "Лёгкие на вид ограждения из стекла и алюминия для балконов и лестниц."],
+ ["თანამედროვე სივრცეების გადაწყვეტა", "Solutions for modern spaces", "Решения для современных пространств"],
+ ["იდეიდან — დასრულებულ კონსტრუქციამდე", "From concept to finished installation", "От идеи до готовой конструкции"],
+ ["გარანტი ჯგუფი მუშაობს ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციების მიმართულებით. კომპანიის პროექტები მოიცავს საცხოვრებელ სახლებს, კომერციულ ობიექტებსა და საზოგადოებრივ სივრცეებს.", "Garanti Group works with aluminium, glass and uPVC systems for homes, commercial properties and public spaces.", "Garanti Group работает с алюминиевыми, стеклянными и металлопластиковыми конструкциями для домов, коммерческих объектов и общественных пространств."],
+ ["ჩვენი მიზანია არქიტექტურული ჩანაფიქრის ფუნქციურ და ესთეტიკურ გადაწყვეტად ქცევა, მასალებისა და დეტალების გააზრებული შერჩევით.", "We turn architectural ideas into functional, attractive installations by carefully selecting materials and components.", "Мы воплощаем архитектурные идеи в функциональных и эстетичных конструкциях, тщательно подбирая материалы и детали."],
+ ["თანამედროვე სისტემები", "Modern systems", "Современные системы"],
+ ["ინდივიდუალური მიდგომა", "Tailored approach", "Индивидуальный подход"],
+ ["საცხოვრებელი ობიექტები", "Residential properties", "Жилые объекты"],
+ ["კომერციული პროექტები", "Commercial projects", "Коммерческие проекты"],
+ ["დაგვიკავშირდით", "Contact us", "Свяжитесь с нами"],
+ ["დაგვიკავშირდით ↗", "Contact us ↗", "Свяжитесь с нами ↗"],
+ ["შერჩეული ნამუშევრები", "Selected work", "Избранные работы"],
+ ["ჩვენი პროექტები", "Our projects", "Наши проекты"],
+ ["პროექტები და არქიტექტურული შთაგონება.", "Projects and architectural inspiration.", "Проекты и архитектурное вдохновение."],
+ ["ყველა პროექტი →", "All projects →", "Все проекты →"],
+ ["რეალური პროექტები დაემატება მალე.", "Projects will be added soon.", "Скоро здесь появятся проекты."],
+ ["ყველა", "All", "Все"],
+ ["პროექტი", "Project", "Проект"],
+ ["პროექტის ტიპი", "Project type", "Тип проекта"],
+ ["მინის ფასადი / ვიტრაჟი", "Glass façade / glazing", "Стеклянный фасад / витраж"],
+ ["შუშის და ალუმინის ატრიუმი", "Glass and aluminium atrium", "Атриум из стекла и алюминия"],
+ ["დამცავი ჟალუზები", "Protective shutters", "Защитные рольставни"],
+ ["პროექტის ფოტო", "Project photo", "Фото проекта"],
+ ["ფოტო", "Photo", "Фото"],
+ ["წინა ფოტო", "Previous photo", "Предыдущее фото"],
+ ["შემდეგი ფოტო", "Next photo", "Следующее фото"],
+ ["ფოტო არ არის დამატებული", "No photo available", "Фотография отсутствует"],
+ ["სანდო სისტემები", "Reliable systems", "Надёжные системы"],
+ ["ტექნოლოგია და", "Technology and", "Технологии и"],
+ ["მასალები", "materials", "материалы"],
+ ["ტექნოლოგია და მასალები", "Technology and materials", "Технологии и материалы"],
+ ["გარანტი ჯგუფის გვერდზე წარმოდგენილია გერმანული REHAU-ს პრემიუმ კლასის პროფილები.", "Garanti Group offers premium German profiles from REHAU.", "Garanti Group предлагает немецкие профили REHAU премиум-класса."],
+ ["REHAU-ს პროფილები გამოიყენება სხვადასხვა ტიპის კარ-ფანჯრის სისტემებში. კონკრეტული პროექტისთვის შესაბამისი გადაწყვეტის შესარჩევად დაგვიკავშირდით.", "REHAU profiles are used in a range of window and door systems. Contact us to find the right option for your project.", "Профили REHAU используются в различных оконных и дверных системах. Свяжитесь с нами, чтобы подобрать решение для вашего проекта."],
+ ["მოდით, ერთად", "Let’s create", "Давайте создадим"],
+ ["შევქმნათ თქვენი სივრცე", "your space together", "ваше пространство вместе"],
+ ["მოდით, ერთად შევქმნათ თქვენი სივრცე", "Let’s create your space together", "Давайте создадим ваше пространство вместе"],
+ ["მოგვიყევით თქვენს პროექტზე და დაგვიკავშირდით კონსულტაციისთვის.", "Tell us about your project and contact us for a consultation.", "Расскажите нам о вашем проекте и свяжитесь с нами для консультации."],
+ ["დარეკვა ↗", "Call us ↗", "Позвонить ↗"],
+ ["ელფოსტის გაგზავნა ↗", "Send an email ↗", "Написать на почту ↗"],
+ ["ტელეფონი", "Phone", "Телефон"],
+ ["ელფოსტა", "Email", "Электронная почта"],
+ ["მდებარეობა", "Location", "Местоположение"],
+ ["გარანტი ჯგუფი ↗", "Garanti Group ↗", "Garanti Group ↗"],
+ ["გარანტი ჯგუფი", "Garanti Group", "Garanti Group"],
+ ["· ყველა უფლება დაცულია", "· All rights reserved", "· Все права защищены"],
+ ["AI ასისტენტი", "AI assistant", "ИИ-ассистент"],
+ ["AI ასისტენტის გახსნა", "Open AI assistant", "Открыть ИИ-ассистент"],
+ ["AI ჩატი", "AI chat", "Чат с ИИ"],
+ ["გარანტი ჯგუფი · AI ასისტენტი", "Garanti Group · AI assistant", "Garanti Group · ИИ-ассистент"],
+ ["რით შეგვიძლია დაგეხმაროთ?", "How can we help?", "Чем мы можем помочь?"],
+ ["გამარჯობა! 👋", "Hello! 👋", "Здравствуйте! 👋"],
+ ["კითხვა გაქვთ? მოგვწერეთ AI ასისტენტს.", "Have a question? Ask our AI assistant.", "Есть вопрос? Напишите нашему ИИ-ассистенту."],
+ ["გამარჯობა! 👋 დაგეხმარებით ალუმინის, მინისა და მეტალოპლასტმასის კონსტრუქციების შესახებ კითხვებზე.", "Hello! 👋 I can answer questions about aluminium, glass and uPVC systems.", "Здравствуйте! 👋 Я могу ответить на вопросы об алюминиевых, стеклянных и металлопластиковых конструкциях."],
+ ["გამარჯობა! რით შეგვიძლია დაგეხმაროთ?", "Hello! How can we help?", "Здравствуйте! Чем мы можем помочь?"],
+ ["მისალმების დამალვა", "Hide greeting", "Скрыть приветствие"],
+ ["ფასის შეთავაზება", "Get a quote", "Запросить цену"],
+ ["დაწერეთ შეკითხვა...", "Type your question…", "Напишите вопрос…"],
+ ["შეტყობინება", "Message", "Сообщение"],
+ ["რა მომსახურებას სთავაზობთ მომხმარებლებს?", "What services do you offer?", "Какие услуги вы предлагаете?"],
+ ["როგორ მივიღო ფასის შეთავაზება?", "How do I get a quote?", "Как получить предложение по цене?"],
+ ["როგორ დაგიკავშირდეთ?", "How can I contact you?", "Как с вами связаться?"],
+ ["თავიდან დაწყება", "Start over", "Начать заново"],
+ ["პასუხს ვამზადებ…", "Preparing a reply…", "Готовлю ответ…"],
+ ["ახალი საუბრისთვის დააჭირეთ „თავიდან დაწყებას“.", "Select Start over to begin a new conversation.", "Нажмите «Начать заново», чтобы начать новый разговор."],
+ ["პასუხი დაგვიანდა. იგივე შეტყობინება ხელახლა გაგზავნეთ.", "The reply timed out. Send your message again.", "Ответ задерживается. Отправьте сообщение ещё раз."],
+ ["კავშირი ვერ დამყარდა. სცადეთ ხელახლა.", "Could not connect. Please try again.", "Не удалось подключиться. Попробуйте ещё раз."],
+ ["პასუხი ვერ მივიღეთ. სცადეთ ხელახლა.", "No reply was received. Please try again.", "Ответ не получен. Попробуйте ещё раз."],
+ ["კომერციული მოთხოვნის მიმოწერა და მითითებული ტელეფონი გადაეცემა კომპანიის ადმინისტრატორს.", "For commercial inquiries, the conversation and the phone number you provide are sent to the company administrator.", "При коммерческом запросе переписка и указанный номер телефона передаются администратору компании."],
+ ["AI-ის პასუხები გადაამოწმეთ კონსულტანტთან ·", "Verify AI replies with a consultant ·", "Проверяйте ответы ИИ у консультанта ·"],
+].map(([ka,en,ru])=>[ka,{en,ru}]));
+const languageControl=q('#site-language');
+const languageButtons=all('[data-language]',languageControl);
+const languageSummary=q('summary',languageControl);
+const currentLanguage=q('#current-language');
+let language='ka';
+try{language=localStorage.getItem('gg-site-language')||localStorage.getItem('gg-wizard-language')||'ka'}catch{}
+if(!languageButtons.some(button=>button.dataset.language===language))language='ka';
+const t=source=>translations.get(source)?.[language]??source;
+const publicText=new WeakMap();
+const publicAttributes=new WeakMap();
+const excluded='#site-language,#order,#gw-overlay,#gw-open,script,style,textarea,[contenteditable],.gg-user';
+function translatePublic(source){
+ const normalized=source.trim().replace(/\s+/g,' ');
+ const direct=t(normalized);
+ if(direct!==normalized)return source.replace(source.trim(),direct);
+ const photo=normalized.match(/^(.*?) — ფოტო (\d+)$/);
+ if(photo)return t(photo[1])+' — '+t('ფოტო')+' '+photo[2];
+ if(normalized.startsWith('მოთხოვნა №')&&normalized.endsWith(' გადაეცა ადმინისტრატორს.')){
+  const number=normalized.slice('მოთხოვნა №'.length,-' გადაეცა ადმინისტრატორს.'.length).trim();
+  if(language==='en')return 'Request №'+number+' was sent to the administrator.';
+  if(language==='ru')return 'Заявка №'+number+' передана администратору.';
+ }
+ const numberedPhoto=normalized.match(/^ფოტო (\d+)$/);
+ if(numberedPhoto)return t('ფოტო')+' '+numberedPhoto[1];
+ if(normalized.startsWith('· '))return source.replace(source.trim(),'· '+t(normalized.slice(2)));
+ return source;
+}
+function translatePublicNode(node){
+ if(node.nodeType===Node.TEXT_NODE){
+  if(!node.parentElement||node.parentElement.closest(excluded))return;
+  const previous=publicText.get(node);
+  const source=previous?.display===node.data?previous.source:node.data;
+  const display=translatePublic(source);
+  if(display!==source||previous)publicText.set(node,{source,display});
+  if(display!==node.data)node.data=display;
+  return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE||node.closest(excluded))return;
+ for(const attr of ['aria-label','alt','placeholder','data-question']){
+  if(!node.hasAttribute(attr))continue;
+  const value=node.getAttribute(attr);
+  const attrs=publicAttributes.get(node)??new Map();
+  const previous=attrs.get(attr);
+  const source=previous?.display===value?previous.source:value;
+  const display=translatePublic(source);
+  if(display!==source||previous){attrs.set(attr,{source,display});publicAttributes.set(node,attrs)}
+  if(value!==display)node.setAttribute(attr,display);
+ }
+ node.childNodes.forEach(translatePublicNode);
+}
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.title=language==='en'?'GARANTI GROUP | Aluminium, Glass and uPVC':language==='ru'?'GARANTI GROUP | Алюминий, стекло и металлопластик':'GARANTI GROUP | ალუმინი, მინა და მეტალოპლასტმასი';
+ const selectedButton=languageButtons.find(button=>button.dataset.language===language);
+ currentLanguage.textContent=selectedButton.lastChild.textContent.trim();
+ currentLanguage.lang=language;
+ languageSummary.setAttribute('aria-label',t('ენა')+' · '+currentLanguage.textContent);
+ q('.site-flag',languageSummary).replaceWith(q('.site-flag',selectedButton).cloneNode(true));
+ languageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button===selectedButton)));
+ translatePublicNode(document.body);
+ document.dispatchEvent(new Event('gg-language-change'));
+}
+languageButtons.forEach(button=>button.addEventListener('click',()=>{
+ language=button.dataset.language;
+ try{localStorage.setItem('gg-site-language',language)}catch{}
+ languageControl.open=false;
+ languageSummary.focus();
+ applyLanguage();
+}));
+document.addEventListener('click',event=>{if(languageControl.open&&!languageControl.contains(event.target))languageControl.open=false});
+languageControl.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&languageControl.open){languageControl.open=false;languageSummary.focus();event.stopPropagation()}
+});
+new MutationObserver(records=>{
+ for(const record of records){
+  if(record.type==='childList')record.addedNodes.forEach(translatePublicNode);
+  else translatePublicNode(record.target);
+ }
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','placeholder','data-question']});
+function init(){
+const root=q('#order'),form=q('#order-form'),items=q('#items');
+if(ready||!root||!form||!items)return;ready=true;
+root.classList.add('gg-wizard-modal');root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','შეკვეთის კონფიგურატორი');
+const wrap=q('.wrap',root),close=document.createElement('button');close.className='gg-wizard-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','დახურვა');wrap.prepend(close);
+const progress=document.createElement('div');progress.className='gg-wizard-progress';progress.innerHTML='<span class="gg-wizard-stepbadge"></span><div class="gg-wizard-track"><span class="gg-wizard-fill"></span><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="gg-wizard-stepname"></span>';form.before(progress);
+const heading=document.createElement('h3');heading.id='gg-wizard-heading';progress.after(heading);const subtitle=document.createElement('p');subtitle.className='gg-wizard-subtitle';subtitle.textContent='აირჩიეთ თქვენთვის სასურველი ტიპი';heading.after(subtitle);
+const controls=document.createElement('div');controls.className='gg-wizard-controls';controls.innerHTML='<button type="button" class="gg-back">← უკან</button><span id="gg-wizard-counter"></span><button type="button" class="gg-next">შემდეგი →</button>';form.after(controls);
+const back=q('.gg-back',controls),next=q('.gg-next',controls);
+const contact=q('.gg-fields',form),consent=q('.gg-consent',form),note=q('#connection-note',form),status=q('#order-status',form);
+const labels=()=>all('.gg-fields>label',items.children[selected]);
+const orderConfig=window.GG_CONFIG;
+const photosAvailable=!orderConfig?.firebase||orderConfig.orderPhotosUrl||orderConfig.storageEnabled;
+const photoNotice=document.createElement('p');
+photoNotice.className='gg-note';
+photoNotice.hidden=true;
+items.after(photoNotice);
+q('input[name="phone"]',contact).pattern=String.raw`[+]?[0-9 \(\)\-]{7,25}`;
+
+const localizedText=new WeakMap();
+function localizeText(node,source=node.textContent){
+ const previous=localizedText.get(node);
+ if(previous?.display===source)source=previous.source;
+ const display=t(source);
+ localizedText.set(node,{source,display});
+ if(node.textContent!==display)node.textContent=display;
+}
+const nameLabel=q('input[name="name"]',contact).parentElement;
+nameLabel.firstChild.textContent='სახელი, გვარი: *';
+function localizeForm(){
+ root.lang=language;
+ root.setAttribute('aria-label',t('შეკვეთის კონფიგურატორი'));
+ close.setAttribute('aria-label',t('დახურვა'));
+ back.textContent=t('← უკან');
+ launchers.forEach(button=>{
+  button.textContent=t('შეკვეთის დაწყება ↗');
+  button.lang=language;
+ });
+ all('.gg-fields>label,.gg-consent',form).forEach(label=>{
+  const labelText=[...label.childNodes].find(node=>node.nodeType===Node.TEXT_NODE);
+  if(labelText)localizeText(labelText);
+ });
+ all('#items select option',form).forEach(option=>{
+  if(!option.hasAttribute('value'))option.value=option.textContent;
+  option.textContent=t(option.value);
+ });
+ all('.gg-type-choices',form).forEach(group=>{
+  group.setAttribute('aria-label',t('კონსტრუქციის ტიპი'));
+  all('.gg-type-choice',group).forEach(button=>{q('.gg-type-label',button).textContent=t(button.dataset.value)});
+ });
+ all('.gg-item>button,#download-order',form).forEach(button=>localizeText(button));
+ all('.gg-preview img',form).forEach(img=>{img.alt=t('ატვირთული ფოტო')});
+ localizeText(note);
+ localizeText(status);
+}
+document.addEventListener('gg-language-change',render);
+new MutationObserver(()=>localizeText(status)).observe(status,{childList:true});
+new MutationObserver(records=>{
+ for(const record of records){
+  if(record.target.matches?.('.gg-preview'))all('img',record.target).forEach(img=>{img.alt=t('ატვირთული ფოტო')});
+ }
+}).observe(items,{childList:true,subtree:true});
+function setVisibility(el,visible){if(el){el.classList.toggle('gg-wizard-hidden',!visible);el.hidden=!visible}}
+function mountTypeChoices(field){
+ if(!field)return;
+ const select=q('select[name="type"]',field);
+ if(!select)return;
+ select.classList.add('gg-wizard-native-select');
+ let group=q('.gg-type-choices',field);
+ if(!group){
+  group=document.createElement('div');group.className='gg-type-choices';group.setAttribute('role','group');group.setAttribute('aria-label','კონსტრუქციის ტიპი');
+  [...select.options].filter(option=>['კარ-ფანჯარა','მინის მოაჯირი','საშხაპე კაბინა','მინის ფასადი','მინის ტიხარი','სხვა'].includes(option.value)).forEach((option,index)=>{
+   const button=document.createElement('button');button.type='button';button.className='gg-type-choice';button.dataset.value=option.value;button.setAttribute('aria-pressed','false');
+   const photo=document.createElement('span');photo.className='gg-type-photo';photo.setAttribute('aria-hidden','true');
+   const title=document.createElement('span');title.className='gg-type-label';title.textContent=option.textContent;
+   const check=document.createElement('span');check.className='gg-type-check';check.setAttribute('aria-hidden','true');check.textContent='✓';
+   button.append(photo,title,check);button.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));syncTypeChoices(field)});group.append(button);
+  });
+  select.insertAdjacentElement('afterend',group);
+ }
+ syncTypeChoices(field);
+}
+function syncTypeChoices(field){
+ const select=q('select[name="type"]',field),group=q('.gg-type-choices',field);
+ group?.querySelectorAll('.gg-type-choice').forEach(button=>{
+  const selected=button.dataset.value===select?.value;
+  button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+ });
+}
+const escapeHtml=value=>{const el=document.createElement('span');el.textContent=String(value??'');return el.innerHTML};
+function render(){
+if(step===0&&!completed)mountTypeChoices(items.children[selected]);
+localizeForm();
+if(completed){[contact,consent,note,q('#gg-wizard-summary',form),controls].forEach(el=>setVisibility(el,false));all('.gg-item',items).forEach(el=>setVisibility(el,false));setVisibility(status,true);heading.textContent=t('შეკვეთა მიღებულია');subtitle.textContent=t('თქვენი მოთხოვნა გაიგზავნა. ჩვენი გუნდი დაგიკავშირდებათ.');return}
+setVisibility(controls,true);
+const fields=all('.gg-item',items);selected=Math.min(selected,fields.length-1);
+fields.forEach((f,i)=>{
+ setVisibility(f,step<=3&&i===selected);
+ q('input[name="photos"]',f).disabled=!photosAvailable;
+ const remove=q('.gg-item > button',f);
+ if(remove)remove.hidden=fields.length<2;
+});
+setVisibility(photoNotice,step===3&&!photosAvailable);
+photoNotice.textContent=t('ფოტოების ატვირთვა დროებით მიუწვდომელია. ტექსტური შეკვეთის გასაგზავნად დააჭირეთ „შემდეგი“.');
+setVisibility(contact,step===5);setVisibility(consent,step===5);setVisibility(note,step===5);setVisibility(status,step===5);
+const labs=labels();labs.forEach((l,i)=>setVisibility(l,step===0?i===0:step===1?[2,3,4].includes(i):step===2?[1,6].includes(i):step===3?photosAvailable&&i===5:false));
+let summary=q('#gg-wizard-summary',form);if(!summary){summary=document.createElement('div');summary.id='gg-wizard-summary';items.after(summary)}
+summary.hidden=step!==4&&step!==5;
+if(!summary.hidden)summary.innerHTML='<h3>'+t('შეკვეთის კონსტრუქციები')+'</h3>'+fields.map((f,i)=>{const get=n=>q('[name='+n+']',f)?.value||'';return '<div class="gg-wizard-summary-row"><strong>#'+(i+1)+' '+escapeHtml(t(get('type')))+'</strong><span>'+escapeHtml(get('width'))+' × '+escapeHtml(get('height'))+' '+t('მმ')+' · '+escapeHtml(get('quantity'))+' '+t('ცალი')+'</span></div>'}).join('')+(step===4?'<p>'+t('გსურთ კიდევ ერთი კონსტრუქციის დამატება?')+'</p><div class="gg-wizard-choice-actions"><button type="button" id="gg-wizard-add" class="gg-wizard-launch">'+t('＋ დიახ, დამატება')+'</button><button type="button" id="gg-wizard-finish" class="gg-wizard-launch gg-wizard-secondary">'+t('არა, დასრულება →')+'</button></div>':'');
+q('#gg-wizard-add',summary)?.addEventListener('click',()=>{q('#add-item').click();selected=items.children.length-1;step=0;render()});
+q('#gg-wizard-finish',summary)?.addEventListener('click',()=>{step=5;render()});
+const names=['აირჩიეთ კონსტრუქციის ტიპი','მიუთითეთ ზომები და რაოდენობა','მასალა და დამატებითი დეტალები','ფოტოები ან ესკიზები','კიდევ ერთი კონსტრუქცია?','საკონტაქტო ინფორმაცია'];
+heading.textContent=t(names[step]);subtitle.textContent=t(step===0?'აირჩიეთ თქვენთვის სასურველი ტიპი':step===1?'მიუთითეთ ზომები მილიმეტრებში':'გააგრძელეთ შეკვეთის დეტალების შევსება');q('#gg-wizard-counter').textContent=(step+1)+'/6';q('.gg-wizard-stepbadge',root).textContent=(step+1)+'/6';q('.gg-wizard-stepname',root).textContent=t(step===0?'კონსტრუქციის შერჩევა':names[step]);q('.gg-wizard-fill',root).style.width=((step+1)/6*100)+'%';all('.gg-wizard-track i',root).forEach((mark,i)=>mark.classList.toggle('active',i<=step));
+back.disabled=sending||step===0;next.disabled=sending;next.hidden=step===4;next.textContent=t(sending?'იგზავნება…':step===5?'შეკვეთის გაგზავნა ✓':'შემდეგი →');
+}
+function open(e){e?.preventDefault();if(!sending){if(completed){completed=false;status.textContent=''}step=0;selected=0}root.scrollTop=0;wrap.scrollTop=0;root.classList.add('gg-open');document.body.classList.add('gg-wizard-open');document.body.style.overflow='hidden';render();requestAnimationFrame(()=>{root.scrollTop=0;wrap.scrollTop=0});close.focus()}
+function shut(){root.classList.remove('gg-open');document.body.classList.remove('gg-wizard-open');document.body.style.overflow=''}
+close.onclick=shut;root.addEventListener('click',e=>{if(e.target===root)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('gg-open'))shut()});
+back.onclick=()=>{if(step===5)step=4;else step=Math.max(0,step-1);render()};
+next.onclick=()=>{
+if(sending||completed)return;
+const f=items.children[selected];
+if(step===0&&!q('[name=type]',f).value)return;
+if(step===1){for(const name of ['width','height','quantity']){const el=q('[name='+name+']',f);if(!el.reportValidity())return}}
+if(step===5){
+ const submit=q('[type=submit]',form);
+ status.textContent='';
+ form.requestSubmit(submit);
+ return;
+}
+step++;render()};
+all('a[href="#order"]').forEach(a=>a.addEventListener('click',open));
+const launcher=document.createElement('button');launcher.className='gg-wizard-launch';launcher.type='button';launcher.textContent='შეკვეთის დაწყება ↗';launcher.onclick=open;
+const hero=q('.hero .actions');if(hero)hero.append(launcher);else q('main')?.prepend(launcher);
+const launchers=[launcher];
+const contactArea=q('#contact .contact-actions');if(contactArea){const b=launcher.cloneNode(true);b.onclick=open;contactArea.append(b);launchers.push(b)}
+localizeForm();
+form.addEventListener('gg-order-state',e=>{sending=e.detail==='sending';if(e.detail==='success')completed=true;form.setAttribute('aria-busy',String(sending));render()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{applyLanguage();const obs=new MutationObserver(()=>{if(q('#order-form')){obs.disconnect();init()}});obs.observe(document.body,{childList:true,subtree:true});init()});else{applyLanguage();const obs=new MutationObserver(()=>{if(q('#order-form')){obs.disconnect();init()}});obs.observe(document.body,{childList:true,subtree:true});init()}
+})();
+</script>
+
+</body>
+</html>
+
