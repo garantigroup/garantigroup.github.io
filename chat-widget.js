@@ -1,5 +1,5 @@
 (()=>{
-const endpoint=null;
+const endpoint='https://garanti-api.sulikoananidze999.workers.dev/api/chat';
 const $=id=>document.getElementById(id);
 const toggle=$('gg-chat-toggle'),panel=$('gg-chat-panel'),messages=$('gg-chat-messages'),form=$('gg-chat-form'),input=$('gg-chat-input'),send=$('gg-chat-send'),teaser=$('gg-chat-teaser');
 let busy=false;const history=[];let conversationId=crypto.randomUUID();
@@ -17,7 +17,7 @@ async function ask(value){
  const pending=bubble('პასუხს ვამზადებ…','bot');
  try{
   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history,conversationId}),signal:AbortSignal.timeout(90000)});
-  const data=await res.json();if(!res.ok)throw Error(data.reply||'კავშირი ვერ დამყარდა. სცადეთ ხელახლა.');
+  const data=await res.json();if(!res.ok)throw Error(data.reply||data.error||'კავშირი ვერ დამყარდა. სცადეთ ხელახლა.');
   if(typeof data.reply!=='string'||!data.reply.trim())throw Error('პასუხი ვერ მივიღეთ. სცადეთ ხელახლა.');
   pending.textContent=data.reply;history.push({role:'user',content:question},{role:'assistant',content:data.reply});
   if(data.inquiry?.state==='saved')$('gg-inquiry-status').textContent='მოთხოვნა №'+data.inquiry.number+' გადაეცა ადმინისტრატორს.';
