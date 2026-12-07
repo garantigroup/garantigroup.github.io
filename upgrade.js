@@ -1,3 +1,25 @@
+
+window.ggDialog = function(message, danger=false) {
+ return new Promise(resolve=>{
+  const previous=document.activeElement;
+  const d=document.createElement('dialog');d.className='gg-branded-dialog';
+  const header=document.createElement('div');header.className='gg-dialog-brand';header.textContent='GARANTI  /  ADMIN';
+  const x=document.createElement('button');x.type='button';x.className='gg-dialog-x';x.textContent='×';x.setAttribute('aria-label','დახურვა');
+  const badge=document.createElement('div');badge.className='gg-dialog-symbol '+(danger?'danger':'info');
+  badge.innerHTML=danger?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>';
+  const title=document.createElement('h2');title.id='gg-dialog-title';title.textContent=String(message);d.setAttribute('aria-labelledby',title.id);
+  const desc=document.createElement('p');desc.textContent=danger?'ეს მოქმედება შეუქცევადია.':'';
+  const actions=document.createElement('div');actions.className='gg-dialog-actions';
+  const cancel=document.createElement('button');cancel.type='button';cancel.className='gg-dialog-cancel';cancel.textContent='გაუქმება';
+  const ok=document.createElement('button');ok.type='button';ok.className=danger?'gg-dialog-delete':'gg-dialog-ok';ok.textContent=danger?'წაშლა':'გასაგებია';
+  if(danger)actions.append(cancel);actions.append(ok);
+  d.append(header,x,badge,title,desc,actions);document.body.append(d);
+  let done=false;function finish(value){if(done)return;done=true;d.close();d.remove();if(previous?.isConnected)previous.focus();resolve(value)}
+  cancel.onclick=x.onclick=()=>finish(false);ok.onclick=()=>finish(true);
+  d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});d.addEventListener('close',()=>finish(false));
+  d.showModal();(danger?cancel:ok).focus();
+ });
+};
 const hasFirebase=false;
 const base=(window.GG_CONFIG?.apiBase||'').replace(/\/$/,'');
 const $=(s,r=document)=>r.querySelector(s);let token=sessionStorage.getItem('gg-session')||'',content={texts:{},projects:[],links:{}};
@@ -114,9 +136,9 @@ if(!$('#login')){
    const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[blob.type.split(';')[0]];
    const name='Garanti-'+String(o.id).replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+(index+1)+'-'+(photoIndex+1)+'.'+ext;
    const objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-  }catch(e){fail(e);alert(e.message)}finally{download.disabled=false}
+  }catch(e){fail(e);await window.ggDialog(e.message)}finally{download.disabled=false}
  };
  im.addEventListener('click',()=>{}, {once:true});
-}pre.querySelectorAll('img').forEach(img=>{img.style.cursor='zoom-in';img.onclick=()=>{const d=el('dialog',undefined,document.body);d.className='gg-modal';const b=el('button','დახურვა',d);b.onclick=()=>{d.close();d.remove()};const large=el('img',undefined,d);large.src=img.src;large.alt='შეკვეთის ფოტო';d.showModal()}})});const s=el('select',undefined,box);['მზადდება','ახალი','დაკავშირება','მუშავდება','დასრულებული','გაუქმებული'].forEach(x=>{const opt=el('option',x,s);opt.selected=x===o.status});s.disabled=o.status==='მზადდება';s.onchange=async()=>{try{await api('orders','PUT',{id:o.id,status:s.value});await orders()}catch(e){fail(e)}};const del=el('button','შეკვეთის წაშლა',box);del.onclick=async()=>{if(confirm('წაიშალოს ეს შეკვეთა და მისი ფოტოები?'))try{await api('orders?id='+encodeURIComponent(o.id),'DELETE');await orders()}catch(e){fail(e)}}})}catch(e){fail(e)}}$('#refresh-orders').onclick=orders;if($('#refresh-ai')){$('#refresh-ai').onclick=async()=>{await (await import('./ai-admin.js?v=ai-20261027')).load(api,fail)};$('#ai-search').oninput=async()=>{(await import('./ai-admin.js?v=ai-20261027')).filter()}};$('#logout').onclick=async()=>{try{await api('logout','POST',{})}catch{}token='';sessionStorage.removeItem('gg-session');location.reload()};
+}pre.querySelectorAll('img').forEach(img=>{img.style.cursor='zoom-in';img.onclick=()=>{const d=el('dialog',undefined,document.body);d.className='gg-modal';const b=el('button','დახურვა',d);b.onclick=()=>{d.close();d.remove()};const large=el('img',undefined,d);large.src=img.src;large.alt='შეკვეთის ფოტო';d.showModal()}})});const s=el('select',undefined,box);['მზადდება','ახალი','დაკავშირება','მუშავდება','დასრულებული','გაუქმებული'].forEach(x=>{const opt=el('option',x,s);opt.selected=x===o.status});s.disabled=o.status==='მზადდება';s.onchange=async()=>{try{await api('orders','PUT',{id:o.id,status:s.value});await orders()}catch(e){fail(e)}};const del=el('button','შეკვეთის წაშლა',box);del.onclick=async()=>{if(await window.ggDialog('წაიშალოს ეს შეკვეთა და მისი ფოტოები?',true))try{await api('orders?id='+encodeURIComponent(o.id),'DELETE');await orders()}catch(e){fail(e)}}})}catch(e){fail(e)}}$('#refresh-orders').onclick=orders;if($('#refresh-ai')){$('#refresh-ai').onclick=async()=>{await (await import('./ai-admin.js?v=dialog-20261207')).load(api,fail)};$('#ai-search').oninput=async()=>{(await import('./ai-admin.js?v=dialog-20261207')).filter()}};$('#logout').onclick=async()=>{try{await api('logout','POST',{})}catch{}token='';sessionStorage.removeItem('gg-session');location.reload()};
 }
 

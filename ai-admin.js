@@ -18,7 +18,7 @@ export async function load(api,fail,more=false){
    const label=el('label','სტატუსი ',box),select=el('select',undefined,label);select.setAttribute('aria-label','მოთხოვნის სტატუსი');
    for(const status of statuses){const option=el('option',status,select);option.selected=status===row.status}
    select.onchange=async()=>{select.disabled=true;try{await api('ai-requests','PATCH',{id:row.id,status:select.value});row.status=select.value;box.querySelector('summary').textContent='№'+row.number+' · '+(row.phone||'ტელეფონი ჯერ არ არის')+' · '+row.status+' · '+new Date(row.created_at).toLocaleString('ka-GE');note.textContent='სტატუსი შენახულია.'}catch(e){select.value=row.status;note.textContent=e.message;fail(e)}finally{select.disabled=false}};
-   const del=el('button','პირადი მონაცემების წაშლა',box);del.type='button';del.onclick=async()=>{if(!confirm('წაიშალოს მოთხოვნის ტელეფონი და მიმოწერა?'))return;del.disabled=true;try{await api('ai-requests','DELETE',{id:row.id});box.remove();note.textContent='მონაცემები წაშლილია.'}catch(e){note.textContent=e.message;del.disabled=false}};
+   const del=el('button','პირადი მონაცემების წაშლა',box);del.type='button';del.onclick=async()=>{if(!await window.ggDialog('წაიშალოს მოთხოვნის ტელეფონი და მიმოწერა?',true))return;del.disabled=true;try{await api('ai-requests','DELETE',{id:row.id});box.remove();note.textContent='მონაცემები წაშლილია.'}catch(e){note.textContent=e.message;del.disabled=false}};
   }
   next=data.next;button.hidden=!next;button.onclick=()=>load(api,fail,true);
   note.textContent=list.children.length?'ჩატვირთულია '+list.children.length+' მოთხოვნა.':'AI მოთხოვნები ჯერ არ არის.';

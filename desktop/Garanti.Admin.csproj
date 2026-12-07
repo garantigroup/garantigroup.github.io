@@ -6,7 +6,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Garanti.Admin</AssemblyName>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
+    <Company>Garanti Group</Company>
+    <Product>Garanti Admin</Product>
+    <Description>Garanti Group order management desktop application</Description>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>

@@ -364,6 +364,25 @@ body.gg-admin a {color:var(--accent2)}
 }
 #ai-requests details{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}#ai-requests summary{cursor:pointer;line-height:1.8}#ai-requests p{line-height:1.8}#ai-requests button,#ai-requests select{margin:10px 8px 0 0}
 .gg-order-photo{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:120px;max-width:240px}.gg-order-photo img{width:100%;object-fit:contain}.gg-photo-download{padding:9px 12px!important;background:#087e76!important;color:white!important;border:1px solid #35bcb0!important;border-radius:9px!important;font-weight:600!important;cursor:pointer}.gg-photo-download:disabled{opacity:.55;cursor:wait}
+
+dialog.gg-branded-dialog{box-sizing:border-box;width:min(540px,calc(100% - 32px));max-width:none;padding:32px;border:1px solid #428d93;border-radius:26px;color:#f1f6f7;background:radial-gradient(ellipse at top right,#13494e 0,transparent 55%),linear-gradient(145deg,#142a37,#0b1420);box-shadow:0 26px 90px #0009,0 0 25px #31bcad20;overflow:hidden;text-align:center;animation:gg-dialog-in .19s ease-out}
+dialog.gg-branded-dialog::backdrop{background:#050d17b8;backdrop-filter:blur(7px)}
+.gg-dialog-brand{font-size:11px;font-weight:700;letter-spacing:2px;color:#64d3c6;margin-bottom:24px}
+.gg-branded-dialog .gg-dialog-x{position:absolute;top:12px;right:14px;background:transparent;border:0;color:#a8c1c8;font-size:26px;padding:4px 10px;cursor:pointer}
+.gg-dialog-symbol{display:grid;place-items:center;margin:0 auto 22px;width:76px;height:76px;border-radius:22px;color:#ff9da9;background:linear-gradient(145deg,#612431,#2d1828);border:1px solid #fb5e77;box-shadow:0 0 25px #ff355333}
+.gg-dialog-symbol.info{color:#63e4d1;border-color:#43b9aa;background:#143b41;box-shadow:0 0 22px #44d7c330}
+.gg-dialog-symbol svg{width:36px;height:36px}
+.gg-branded-dialog h2{font-size:22px;line-height:1.55;margin:0 0 10px;color:#fff}
+.gg-branded-dialog p{color:#a6bac5;font-size:15px;line-height:1.6;margin:0 0 24px}
+.gg-dialog-actions{display:flex;gap:12px;border-top:1px solid #ffffff16;padding-top:20px}
+.gg-branded-dialog .gg-dialog-actions button{flex:1;min-height:48px;font-size:15px;font-weight:700;border-radius:13px;cursor:pointer;transition:transform .15s,filter .15s; color:#fff}
+.gg-branded-dialog .gg-dialog-cancel{background:#1c3544;border:1px solid #3b5766}
+.gg-branded-dialog .gg-dialog-delete{background:linear-gradient(180deg,#ef4662,#b81638);border:1px solid #ff7187}
+.gg-branded-dialog .gg-dialog-ok{background:#087e76;border:1px solid #39cbb6}
+.gg-dialog-actions button:hover{filter:brightness(1.16);transform:translateY(-1px)}
+.gg-dialog-actions button:focus-visible,.gg-dialog-x:focus-visible{outline:2px solid #6de9d8;outline-offset:3px}
+@keyframes gg-dialog-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){dialog.gg-branded-dialog,.gg-dialog-actions button{animation:none;transition:none}}
 </style>
 <link rel="stylesheet" href="admin-v2.css?v=20261028-1">
 </head>
@@ -770,7 +789,7 @@ body.gg-admin a {color:var(--accent2)}
 
 <!-- Existing Firebase and admin business logic -->
 <script src="site-config.js?v=d1-worker-20261207c"></script>
-<script src="upgrade.js?v=photo-download-20261207" defer></script>
+<script src="upgrade.js?v=dialog-20261207" defer></script>
 
 </body>
 </html>
