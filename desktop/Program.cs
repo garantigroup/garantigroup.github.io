@@ -212,6 +212,20 @@ sealed class AdminWindow : Form
                 await core.AddScriptToExecuteOnDocumentCreatedAsync("""
                     (() => {
                       if (location.origin !== 'https://garantigroup.github.io' || location.pathname !== '/admin.html' || window.top !== window) return;
+                      // The desktop app uses its local pattern lock instead of routine web logout.
+                      const hideLogout = () => {
+                        if (!document.documentElement) return;
+                        if (!document.getElementById('gg-desktop-logout-style')) {
+                          const style = document.createElement('style');
+                          style.id = 'gg-desktop-logout-style';
+                          style.textContent = '#logout { display: none !important; }';
+                          (document.head || document.documentElement).appendChild(style);
+                        }
+                        const button = document.getElementById('logout');
+                        if (button) { button.hidden = true; button.disabled = true; button.tabIndex = -1; }
+                      };
+                      hideLogout();
+                      document.addEventListener('DOMContentLoaded', hideLogout, {once:true});
                       let previous = '';
                       const send = (type, token = '') => window.chrome.webview.postMessage({type, token});
                       setInterval(() => {
