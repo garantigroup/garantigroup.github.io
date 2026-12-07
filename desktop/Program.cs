@@ -98,7 +98,7 @@ sealed class AdminWindow : Form
         Shown += async (_, _) => { LayoutLock(); await shield.LoadPhotoAsync(); };
         Controls.Add(web); Controls.Add(shield); shield.BringToFront();
         pad.Completed += async pattern => await HandlePattern(pattern);
-        reset.Click += async (_, _) => { if (MessageBox.Show("წაიშალოს ამ Windows პროფილში შენახული პატერნი და სესია?", "Garanti", MessageBoxButtons.YesNo) == DialogResult.Yes) await ResetLogin(); };
+        reset.Click += async (_, _) => { if (GarantiDialog.Show(this, "ანგარიშის თავიდან დაკავშირება", "ამ Windows პროფილში შენახული პატერნი და სესია წაიშლება.", "დადასტურება", "გაუქმება", "reset") == DialogResult.OK) await ResetLogin(); };
         quit.Click += (_, _) => HideToTray();
         quit.Text = "ფონურ რეჟიმში გადატანა";
         var menu = new ContextMenuStrip();
@@ -165,6 +165,44 @@ sealed class AdminWindow : Form
                 core.Settings.IsStatusBarEnabled = false;
                 core.Settings.IsPasswordAutosaveEnabled = false;
                 core.Settings.IsGeneralAutofillEnabled = false;
+                core.DownloadStarting += (_, e) =>
+                {
+                    e.Handled = true;
+                    if (locked || !IsAdmin(core.Source)) { e.Cancel = true; return; }
+                    var deferral = e.GetDeferral();
+                    try
+                    {
+                        // Defer while the user selects a location; never silently save to Downloads.
+                        BeginInvoke(new Action(() =>
+                        {
+                            try
+                            {
+                                if (closed || locked) { e.Cancel = true; return; }
+                                var name = Path.GetFileName(e.ResultFilePath);
+                                var ext = Path.GetExtension(name).ToLowerInvariant();
+                                if (ext != ".jpg" && ext != ".jpeg" && ext != ".png" && ext != ".webp")
+                                { e.Cancel = true; return; }
+                                using var picker = new SaveFileDialog
+                                {
+                                    Title = "ფოტოს შენახვა",
+                                    FileName = name,
+                                    Filter = ext == ".png" ? "PNG (*.png)|*.png" : ext == ".webp" ? "WebP (*.webp)|*.webp" : "JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg",
+                                    DefaultExt = ext.TrimStart('.'),
+                                    AddExtension = true,
+                                    OverwritePrompt = true,
+                                    RestoreDirectory = true,
+                                    InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
+                                };
+                                if (picker.ShowDialog(this) == DialogResult.OK && !locked)
+                                    e.ResultFilePath = picker.FileName;
+                                else e.Cancel = true;
+                            }
+                            catch { e.Cancel = true; }
+                            finally { deferral.Complete(); }
+                        }));
+                    }
+                    catch { e.Cancel = true; deferral.Complete(); }
+                };
                 core.NavigationStarting += (_, e) => { if (e.Uri != "about:blank" && (!IsAdmin(e.Uri) || locked)) e.Cancel = true; };
                 core.NewWindowRequested += (_, e) => { e.Handled = true; if (!locked && Uri.TryCreate(e.Uri, UriKind.Absolute, out var u) && u.Scheme == "https") { try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); } catch { } } };
                 core.WebMessageReceived += async (_, e) => await OnWebMessage(e);
@@ -232,7 +270,7 @@ sealed class AdminWindow : Form
                 SaveProfile(profile);
             }
         }
-        catch { MessageBox.Show("პარამეტრი ვერ შეინახა.", "Garanti Admin"); }
+        catch { GarantiDialog.Show(this, "შეცდომა", "პარამეტრი ვერ შეინახა.", "გასაგებია", "დახურვა", "info"); }
     }
 
     void ShowOrderAlert()
@@ -248,7 +286,7 @@ sealed class AdminWindow : Form
             BringToFront();
             Activate();
             System.Media.SystemSounds.Exclamation.Play();
-            var result = MessageBox.Show(this, "ახალი შეკვეთა: " + count + "\n\nშეკვეთების სანახავად დააჭირეთ OK-ს.", "GARANTI • ახალი შეკვეთა", MessageBoxButtons.OKCancel, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            var result = GarantiDialog.Show(this, "ახალი შეკვეთა", "შემოსულია " + count + " ახალი შეკვეთა.", "შეკვეთების ნახვა", "მოგვიანებით", "bell");
             if (result == DialogResult.OK && ReferenceEquals(profile, current))
             {
                 current.PendingOrderAlerts = Math.Max(0, current.PendingOrderAlerts - count);
@@ -715,5 +753,95 @@ sealed class GlassButton : Button
         e.Graphics.FillPath(fill, shape); e.Graphics.DrawPath(border, shape);
         TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, Enabled ? Color.White : Color.Gray,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+    }
+}
+
+sealed class GarantiDialog : Form
+{
+    GarantiDialog(string title, string message, string accept, string cancel, string symbol)
+    {
+        Text = "Garanti Admin";
+        FormBorderStyle = FormBorderStyle.None;
+        StartPosition = FormStartPosition.CenterParent;
+        ShowInTaskbar = false;
+        BackColor = Color.FromArgb(14, 34, 43);
+        ClientSize = new Size(520, 340);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Padding = new Padding(24);
+        var brand = new Label { Text = "G A R A N T I   /   A D M I N", ForeColor = Color.FromArgb(80, 220, 201), Font = new Font("Segoe UI", 10, FontStyle.Bold), TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 35 };
+        var icon = new AlertSymbol(symbol) { Size = new Size(82, 82), Location = new Point(219, 55) };
+        var heading = new Label { Text = title, ForeColor = Color.White, Font = new Font("Segoe UI", 21, FontStyle.Bold), TextAlign = ContentAlignment.MiddleCenter, Location = new Point(24, 142), Size = new Size(472, 44) };
+        var body = new Label { Text = message, ForeColor = Color.FromArgb(184, 211, 218), Font = new Font("Segoe UI", 12), TextAlign = ContentAlignment.MiddleCenter, Location = new Point(28, 190), Size = new Size(464, 62) };
+        var later = new GlassButton(cancel, false) { Location = new Point(24, 267), Size = new Size(226, 49), Font = new Font("Segoe UI", 12, FontStyle.Bold), DialogResult = DialogResult.Cancel };
+        var confirm = new GlassButton(accept, true) { Location = new Point(262, 267), Size = new Size(234, 49), Font = new Font("Segoe UI", 12, FontStyle.Bold), DialogResult = DialogResult.OK };
+        Controls.AddRange(new Control[] { brand, icon, heading, body, later, confirm });
+        CancelButton = later;
+        AcceptButton = confirm;
+        ActiveControl = later;
+        DoubleBuffered = true;
+        Resize += (_, _) => ApplyShape();
+        ApplyShape();
+    }
+    void ApplyShape()
+    {
+        using var shape = LockArt.Round(new RectangleF(0, 0, Width, Height), 26);
+        var old = Region; Region = new Region(shape); old?.Dispose();
+    }
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        if (ClientSize.Width < 2 || ClientSize.Height < 2) return;
+        using var gradient = new System.Drawing.Drawing2D.LinearGradientBrush(ClientRectangle, Color.FromArgb(24, 65, 70), Color.FromArgb(10, 22, 34), 65f);
+        e.Graphics.FillRectangle(gradient, ClientRectangle);
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        using var border = new Pen(Color.FromArgb(82, 166, 165), 2);
+        using var shape = LockArt.Round(new RectangleF(1, 1, Width-2, Height-2), 25);
+        e.Graphics.DrawPath(border, shape);
+    }
+    public static DialogResult Show(Form owner, string title, string message, string accept, string cancel, string symbol)
+    {
+        using var d = new GarantiDialog(title, message, accept, cancel, symbol);
+        return d.ShowDialog(owner);
+    }
+}
+sealed class AlertSymbol : Control
+{
+    readonly string symbol;
+    public AlertSymbol(string symbol)
+    {
+        this.symbol = symbol;
+        SetStyle(ControlStyles.SupportsTransparentBackColor | ControlStyles.OptimizedDoubleBuffer, true);
+        BackColor = Color.Transparent;
+    }
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        e.Graphics.ScaleTransform(Width / 82f, Height / 82f);
+        using var halo = new SolidBrush(Color.FromArgb(34, 47, 232, 199));
+        using var disk = new SolidBrush(Color.FromArgb(21, 74, 77));
+        using var ring = new Pen(Color.FromArgb(75, 221, 198), 1.5f);
+        using var line = new Pen(Color.FromArgb(133, 255, 230), 3.2f) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round, LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
+        e.Graphics.FillEllipse(halo, 0, 0, 82, 82);
+        e.Graphics.FillEllipse(disk, 7, 7, 68, 68);
+        e.Graphics.DrawEllipse(ring, 7, 7, 68, 68);
+        if (symbol == "bell")
+        {
+            using var bell = new System.Drawing.Drawing2D.GraphicsPath();
+            bell.StartFigure(); bell.AddBezier(26, 51, 31, 46, 31, 43, 31, 34);
+            bell.AddBezier(31, 34, 31, 20, 51, 20, 51, 34);
+            bell.AddBezier(51, 34, 51, 43, 51, 46, 56, 51);
+            bell.AddLine(56, 51, 26, 51); bell.CloseFigure();
+            e.Graphics.DrawPath(line, bell);
+            e.Graphics.DrawArc(line, 36, 51, 10, 10, 0, 180);
+        }
+        else if (symbol == "reset")
+        {
+            e.Graphics.DrawArc(line, 25, 25, 32, 32, 35, 285);
+            e.Graphics.DrawLines(line, new PointF[] { new(48, 23), new(57, 29), new(58, 18) });
+        }
+        else
+        {
+            e.Graphics.DrawLine(line, 41, 37, 41, 53);
+            e.Graphics.DrawEllipse(line, 40, 27, 2, 2);
+        }
     }
 }
