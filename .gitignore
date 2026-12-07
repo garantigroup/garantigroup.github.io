@@ -1,0 +1,12 @@
+.env
+node_modules/
+
+data/
+.env
+
+
+node_modules/
+.firebase/
+ai-worker/deploy.js
+*-debug.log
+
