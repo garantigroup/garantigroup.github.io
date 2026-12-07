@@ -62,7 +62,8 @@ sealed class AdminWindow : Form
     bool locked = true, polling, enrolling, opening, closed;
     int epoch;
     bool exitRequested, initialized, alertShowing;
-    bool orderPagePending;
+    bool orderPagePending, openingOrders, savingPhoto;
+    DateTime nextAlert = DateTime.MinValue;
     bool autoOpenOrders;
     readonly ToolStripMenuItem notifyOnly = new("მხოლოდ შეტყობინება");
     readonly ToolStripMenuItem notifyAndOpen = new("აპის ავტომატურად გახსნა + ხმა");
@@ -168,7 +169,8 @@ sealed class AdminWindow : Form
                 core.DownloadStarting += (_, e) =>
                 {
                     e.Handled = true;
-                    if (locked || !IsAdmin(core.Source)) { e.Cancel = true; return; }
+                    if (locked || savingPhoto || !IsAdmin(core.Source)) { e.Cancel = true; return; }
+                    savingPhoto = true;
                     var deferral = e.GetDeferral();
                     try
                     {
@@ -198,10 +200,10 @@ sealed class AdminWindow : Form
                                 else e.Cancel = true;
                             }
                             catch { e.Cancel = true; }
-                            finally { deferral.Complete(); }
+                            finally { savingPhoto = false; deferral.Complete(); }
                         }));
                     }
-                    catch { e.Cancel = true; deferral.Complete(); }
+                    catch { savingPhoto = false; e.Cancel = true; deferral.Complete(); }
                 };
                 core.NavigationStarting += (_, e) => { if (e.Uri != "about:blank" && (!IsAdmin(e.Uri) || locked)) e.Cancel = true; };
                 core.NewWindowRequested += (_, e) => { e.Handled = true; if (!locked && Uri.TryCreate(e.Uri, UriKind.Absolute, out var u) && u.Scheme == "https") { try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); } catch { } } };
@@ -275,32 +277,51 @@ sealed class AdminWindow : Form
 
     void ShowOrderAlert()
     {
-        if (!autoOpenOrders || closed || alertShowing || profile == null || profile.PendingOrderAlerts <= 0) return;
+        if (!autoOpenOrders || closed || alertShowing || savingPhoto || profile == null || profile.PendingOrderAlerts <= 0 || DateTime.UtcNow < nextAlert) return;
         alertShowing = true;
         var current = profile;
         int count = current.PendingOrderAlerts;
+        // Queue outside the polling continuation and avoid a nested modal message loop.
         try
         {
-            Reveal();
-            TopMost = true;
-            BringToFront();
-            Activate();
-            System.Media.SystemSounds.Exclamation.Play();
-            var result = GarantiDialog.Show(this, "ახალი შეკვეთა", "შემოსულია " + count + " ახალი შეკვეთა.", "შეკვეთების ნახვა", "მოგვიანებით", "bell");
-            if (result == DialogResult.OK && ReferenceEquals(profile, current))
+            BeginInvoke(new Action(() =>
             {
-                current.PendingOrderAlerts = Math.Max(0, current.PendingOrderAlerts - count);
-                SaveProfile(current);
-                orderPagePending = true;
-                _ = OpenOrdersWhenReady();
-            }
+                if (closed || savingPhoto || !autoOpenOrders || !ReferenceEquals(profile, current))
+                { alertShowing = false; return; }
+                try
+                {
+                    Reveal();
+                    System.Media.SystemSounds.Exclamation.Play();
+                    var dialog = new GarantiDialog("ახალი შეკვეთა", "შემოსულია " + count + " ახალი შეკვეთა.", "შეკვეთების ნახვა", "მოგვიანებით", "bell", true);
+                    dialog.FormClosed += (_, _) =>
+                    {
+                        alertShowing = false;
+                        nextAlert = DateTime.UtcNow.AddMinutes(5);
+                        if (dialog.DialogResult == DialogResult.OK && ReferenceEquals(profile, current) && !closed)
+                        {
+                            try
+                            {
+                                current.PendingOrderAlerts = Math.Max(0, current.PendingOrderAlerts - count);
+                                SaveProfile(current);
+                                orderPagePending = true;
+                                _ = OpenOrdersWhenReady();
+                            }
+                            catch { }
+                        }
+                    };
+                    dialog.Show(this);
+                    dialog.Activate();
+                }
+                catch { alertShowing = false; nextAlert = DateTime.UtcNow.AddMinutes(5); }
+            }));
         }
-        finally { TopMost = false; alertShowing = false; }
+        catch { alertShowing = false; }
     }
 
     async Task OpenOrdersWhenReady()
     {
-        if (!orderPagePending || locked || web.CoreWebView2 == null) return;
+        if (!orderPagePending || openingOrders || locked || web.CoreWebView2 == null) return;
+        openingOrders = true;
         try
         {
             if (!IsAdmin(web.CoreWebView2.Source)) return;
@@ -317,6 +338,7 @@ sealed class AdminWindow : Form
             if (result == "true") orderPagePending = false;
         }
         catch { }
+        finally { openingOrders = false; }
     }
 
     static bool IsAdmin(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) &&
@@ -758,7 +780,7 @@ sealed class GlassButton : Button
 
 sealed class GarantiDialog : Form
 {
-    GarantiDialog(string title, string message, string accept, string cancel, string symbol)
+    public GarantiDialog(string title, string message, string accept, string cancel, string symbol, bool modeless = false)
     {
         Text = "Garanti Admin";
         FormBorderStyle = FormBorderStyle.None;
@@ -775,6 +797,11 @@ sealed class GarantiDialog : Form
         var later = new GlassButton(cancel, false) { Location = new Point(24, 267), Size = new Size(226, 49), Font = new Font("Segoe UI", 12, FontStyle.Bold), DialogResult = DialogResult.Cancel };
         var confirm = new GlassButton(accept, true) { Location = new Point(262, 267), Size = new Size(234, 49), Font = new Font("Segoe UI", 12, FontStyle.Bold), DialogResult = DialogResult.OK };
         Controls.AddRange(new Control[] { brand, icon, heading, body, later, confirm });
+        if (modeless)
+        {
+            later.Click += (_, _) => { DialogResult = DialogResult.Cancel; Close(); };
+            confirm.Click += (_, _) => { DialogResult = DialogResult.OK; Close(); };
+        }
         CancelButton = later;
         AcceptButton = confirm;
         ActiveControl = later;
