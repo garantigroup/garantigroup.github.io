@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-function setup(collect = async () => ({name:'Test'})) {
+function setup(collect = async () => ({name:'Test',items:[{photos:[]}]})) {
   const source = readFileSync(new URL('./upgrade.js', import.meta.url), 'utf8');
   const handler = source.slice(source.indexOf(" $('#order-form').onsubmit="), source.indexOf(" $('#download-order').onclick="));
   const button = {disabled:false}, status = {textContent:''}, states = [];
@@ -31,7 +31,7 @@ test('pending order blocks repeated submissions and reports success after reset'
   s.resolve({id:'order-123'});
   await first;
   assert.equal(s.resets(), 1);
-  assert.equal(s.status.textContent, 'განაცხადი მიღებულია.');
+  assert.equal(s.status.textContent, 'განაცხადი მიღებულია. № order-123');
   assert.deepEqual(s.states, ['sending','success','idle']);
   assert.equal(s.button.disabled, false);
 });
