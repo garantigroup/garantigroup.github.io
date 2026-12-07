@@ -9,6 +9,35 @@ panel.querySelector('.gg-chat-close').addEventListener('click',()=>openChat(fals
 $('gg-teaser-close').addEventListener('click',()=>{teaser.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('gg-open'))openChat(false)});
 function bubble(text,who){const el=document.createElement('div');el.className='gg-bubble '+(who==='user'?'gg-user':'gg-bot');el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el}
+async function readReply(res,pending){
+ const type=res.headers.get('content-type')||'';
+ if(!res.ok||!type.includes('text/event-stream')){
+  const data=await res.json();
+  if(!res.ok)throw Error(data.reply||data.error||'კავშირი ვერ დამყარდა.');
+  return data;
+ }
+ const reader=res.body.getReader(),decoder=new TextDecoder();
+ let buffer='',reply='',done=false;
+ function event(block){
+  const payload=block.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trimStart()).join('\n');
+  if(!payload)return;
+  if(payload.trim()==='[DONE]'){done=true;return;}
+  const d=JSON.parse(payload);
+  if(d.error)throw Error('AI პასუხი შეწყდა.');
+  const part=d.choices?.[0]?.delta?.content??d.response??'';
+  if(typeof part==='string'&&part){reply+=part;pending.textContent=reply;messages.scrollTop=messages.scrollHeight;}
+ }
+ try{
+  while(!done){
+   const next=await reader.read();
+   buffer+=decoder.decode(next.value,{stream:!next.done});
+   const blocks=buffer.split(/\r?\n\r?\n/);buffer=blocks.pop();
+   for(const block of blocks)event(block);
+   if(next.done){if(buffer.trim())event(buffer);break;}
+  }
+ }finally{await reader.cancel().catch(()=>{});}
+ return {reply};
+}
 async function ask(value){
  const question=value.trim();if(!question||busy)return;
  if(!endpoint){bubble('AI ასისტენტი დროებით მიუწვდომელია. გთხოვთ გამოიყენოთ შეკვეთის ფორმა.','bot');return;}
@@ -16,8 +45,8 @@ async function ask(value){
  input.value='';bubble(question,'user');busy=true;send.disabled=true;
  const pending=bubble('პასუხს ვამზადებ…','bot');
  try{
-  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history,conversationId}),signal:AbortSignal.timeout(90000)});
-  const data=await res.json();if(!res.ok)throw Error(data.reply||data.error||'კავშირი ვერ დამყარდა. სცადეთ ხელახლა.');
+  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history,conversationId,stream:true}),signal:AbortSignal.timeout(90000)});
+  const data=await readReply(res,pending);
   if(typeof data.reply!=='string'||!data.reply.trim())throw Error('პასუხი ვერ მივიღეთ. სცადეთ ხელახლა.');
   pending.textContent=data.reply;history.push({role:'user',content:question},{role:'assistant',content:data.reply});
   if(data.inquiry?.state==='saved')$('gg-inquiry-status').textContent='მოთხოვნა №'+data.inquiry.number+' გადაეცა ადმინისტრატორს.';
