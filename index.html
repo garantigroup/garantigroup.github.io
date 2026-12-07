@@ -919,9 +919,9 @@ function syncTypeChoices(field){
 }
 const escapeHtml=value=>{const el=document.createElement('span');el.textContent=String(value??'');return el.innerHTML};
 function render(){
-if(step===0&&!completed)mountTypeChoices(items.children[selected]);
+if(step===0&&!completed){selected=Math.max(0,Math.min(selected,items.children.length-1));mountTypeChoices(items.children[selected]);}
 localizeForm();
-if(completed){[contact,consent,note,q('#gg-wizard-summary',form),controls].forEach(el=>setVisibility(el,false));all('.gg-item',items).forEach(el=>setVisibility(el,false));setVisibility(status,true);heading.textContent=t('შეკვეთა მიღებულია');subtitle.textContent=t('თქვენი მოთხოვნა გაიგზავნა. ჩვენი გუნდი დაგიკავშირდებათ.');return}
+if(completed){[contact,consent,note,photoNotice,q('#gg-wizard-summary',form),controls].forEach(el=>setVisibility(el,false));all('.gg-item',items).forEach(el=>setVisibility(el,false));setVisibility(status,true);heading.textContent=t('შეკვეთა მიღებულია');subtitle.textContent=t('თქვენი მოთხოვნა გაიგზავნა. ჩვენი გუნდი დაგიკავშირდებათ.');return}
 setVisibility(controls,true);
 const fields=all('.gg-item',items);selected=Math.min(selected,fields.length-1);
 fields.forEach((f,i)=>{
@@ -935,7 +935,7 @@ photoNotice.textContent=t('ფოტოების ატვირთვა დ
 setVisibility(contact,step===5);setVisibility(consent,step===5);setVisibility(note,step===5);setVisibility(status,step===5);
 const labs=labels();labs.forEach((l,i)=>setVisibility(l,step===0?i===0:step===1?[2,3,4].includes(i):step===2?[1,6].includes(i):step===3?photosAvailable&&i===5:false));
 let summary=q('#gg-wizard-summary',form);if(!summary){summary=document.createElement('div');summary.id='gg-wizard-summary';items.after(summary)}
-summary.hidden=step!==4&&step!==5;
+setVisibility(summary,step===4||step===5);
 if(!summary.hidden)summary.innerHTML='<h3>'+t('შეკვეთის კონსტრუქციები')+'</h3>'+fields.map((f,i)=>{const get=n=>q('[name='+n+']',f)?.value||'';return '<div class="gg-wizard-summary-row"><strong>#'+(i+1)+' '+escapeHtml(t(get('type')))+'</strong><span>'+escapeHtml(get('width'))+' × '+escapeHtml(get('height'))+' '+t('მმ')+' · '+escapeHtml(get('quantity'))+' '+t('ცალი')+'</span></div>'}).join('')+(step===4?'<p>'+t('გსურთ კიდევ ერთი კონსტრუქციის დამატება?')+'</p><div class="gg-wizard-choice-actions"><button type="button" id="gg-wizard-add" class="gg-wizard-launch">'+t('＋ დიახ, დამატება')+'</button><button type="button" id="gg-wizard-finish" class="gg-wizard-launch gg-wizard-secondary">'+t('არა, დასრულება →')+'</button></div>':'');
 q('#gg-wizard-add',summary)?.addEventListener('click',()=>{q('#add-item').click();selected=items.children.length-1;step=0;render()});
 q('#gg-wizard-finish',summary)?.addEventListener('click',()=>{step=5;render()});
@@ -945,7 +945,7 @@ back.disabled=sending||step===0;next.disabled=sending;next.hidden=step===4;next.
 }
 async function checkPhotos(){try{const r=await fetch(orderConfig.apiBase+'/api/health',{cache:'no-store'});if(r.ok&&(await r.json()).github==='connected'&&!photosAvailable){photosAvailable=true;render()}}catch{}}
 checkPhotos();
-function open(e){if(!photosAvailable)checkPhotos();e?.preventDefault();if(!sending){if(completed){completed=false;status.textContent=''}step=0;selected=0}root.scrollTop=0;wrap.scrollTop=0;root.classList.add('gg-open');document.body.classList.add('gg-wizard-open');document.body.style.overflow='hidden';render();requestAnimationFrame(()=>{root.scrollTop=0;wrap.scrollTop=0});close.focus()}
+function open(e){if(!photosAvailable)checkPhotos();e?.preventDefault();if(!sending){if(completed){completed=false;status.textContent='';form.reset();}step=0;selected=0}root.scrollTop=0;wrap.scrollTop=0;root.classList.add('gg-open');document.body.classList.add('gg-wizard-open');document.body.style.overflow='hidden';render();requestAnimationFrame(()=>{root.scrollTop=0;wrap.scrollTop=0});close.focus()}
 function shut(){root.classList.remove('gg-open');document.body.classList.remove('gg-wizard-open');document.body.style.overflow=''}
 close.onclick=shut;root.addEventListener('click',e=>{if(e.target===root)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('gg-open'))shut()});
 back.onclick=()=>{if(step===5)step=4;else step=Math.max(0,step-1);render()};
@@ -967,7 +967,7 @@ const hero=q('.hero .actions');if(hero)hero.append(launcher);else q('main')?.pre
 const launchers=[launcher];
 const contactArea=q('#contact .contact-actions');if(contactArea){const b=launcher.cloneNode(true);b.onclick=open;contactArea.append(b);launchers.push(b)}
 localizeForm();
-form.addEventListener('gg-order-state',e=>{sending=e.detail==='sending';if(e.detail==='success')completed=true;form.setAttribute('aria-busy',String(sending));render()});
+form.addEventListener('gg-order-state',e=>{sending=e.detail==='sending';if(e.detail==='success'){completed=true;step=0;selected=0;}form.setAttribute('aria-busy',String(sending));render()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{applyLanguage();const obs=new MutationObserver(()=>{if(q('#order-form')){obs.disconnect();init()}});obs.observe(document.body,{childList:true,subtree:true});init()});else{applyLanguage();const obs=new MutationObserver(()=>{if(q('#order-form')){obs.disconnect();init()}});obs.observe(document.body,{childList:true,subtree:true});init()}
 })();
