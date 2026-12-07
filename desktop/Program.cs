@@ -42,12 +42,12 @@ sealed class AdminWindow : Form
     static readonly string ProfilePath = Path.Combine(Root, "profile.dpapi");
     static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Garanti.Admin.Desktop.Profile.v1");
     readonly WebView2 web = new() { Dock = DockStyle.Fill, Visible = false };
-    readonly Panel shield = new() { Dock = DockStyle.Fill, BackColor = Color.FromArgb(12, 25, 40) };
-    readonly Label heading = new() { AutoSize = true, ForeColor = Color.White, Font = new Font("Segoe UI", 20, FontStyle.Bold) };
-    readonly Label note = new() { AutoSize = true, ForeColor = Color.LightGray, MaximumSize = new Size(430, 0) };
-    readonly PatternPad pad = new() { Width = 270, Height = 270 };
-    readonly Button reset = new() { Text = "ანგარიშის თავიდან დაკავშირება", AutoSize = true };
-    readonly Button quit = new() { Text = "აპის დახურვა", AutoSize = true };
+    readonly LockBackdrop shield = new() { Dock = DockStyle.Fill };
+    readonly Label heading = new() { TextAlign = ContentAlignment.MiddleCenter, ForeColor = Color.FromArgb(76, 226, 207), Font = new Font("Segoe UI", 28, FontStyle.Bold), BackColor = Color.Transparent };
+    readonly Label note = new() { TextAlign = ContentAlignment.MiddleCenter, ForeColor = Color.FromArgb(219, 235, 235), Font = new Font("Segoe UI", 13), BackColor = Color.Transparent };
+    readonly PatternPad pad = new();
+    readonly Button reset = new GlassButton("ანგარიშის თავიდან დაკავშირება", true);
+    readonly Button quit = new GlassButton("აპის დახურვა", false);
     readonly NotifyIcon tray = new() { Icon = SystemIcons.Application, Text = "Garanti Admin", Visible = true };
     readonly System.Windows.Forms.Timer clock = new() { Interval = 1000 };
     readonly System.Windows.Forms.Timer poll = new() { Interval = 30000 };
@@ -67,11 +67,28 @@ sealed class AdminWindow : Form
         WindowState = FormWindowState.Maximized;
         MinimumSize = new Size(640, 480);
         Directory.CreateDirectory(Root);
-        var stack = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, BackColor = shield.BackColor };
+        var stack = new GlassCard();
         stack.Controls.Add(heading); stack.Controls.Add(note); stack.Controls.Add(pad); stack.Controls.Add(reset); stack.Controls.Add(quit);
         shield.Controls.Add(stack);
-        shield.Resize += (_, _) => stack.Location = new Point(Math.Max(0, (shield.Width - stack.Width) / 2), Math.Max(0, (shield.Height - stack.Height) / 2));
-        stack.SizeChanged += (_, _) => stack.Location = new Point(Math.Max(0, (shield.Width - stack.Width) / 2), Math.Max(0, (shield.Height - stack.Height) / 2));
+        void LayoutLock()
+        {
+            float scale = Math.Min(1.25f, Math.Min((shield.ClientSize.Width - 24) / 590f, (shield.ClientSize.Height - 20) / 690f));
+            if (scale <= 0) return;
+            int S(float n) => Math.Max(1, (int)Math.Round(n * scale));
+            stack.Size = new Size(S(590), S(690));
+            stack.Location = new Point((shield.ClientSize.Width - stack.Width) / 2, (shield.ClientSize.Height - stack.Height) / 2);
+            heading.SetBounds(S(20), S(32), S(550), S(65));
+            note.SetBounds(S(35), S(104), S(520), S(65));
+            pad.SetBounds(S(125), S(177), S(340), S(340));
+            reset.SetBounds(S(65), S(535), S(460), S(53));
+            quit.SetBounds(S(65), S(602), S(460), S(53));
+            heading.Font = new Font("Segoe UI", S(28), FontStyle.Bold, GraphicsUnit.Pixel);
+            note.Font = new Font("Segoe UI", S(19), FontStyle.Regular, GraphicsUnit.Pixel);
+            reset.Font = quit.Font = new Font("Segoe UI", S(19), FontStyle.Bold, GraphicsUnit.Pixel);
+            stack.UpdateShape();
+        }
+        shield.Resize += (_, _) => LayoutLock();
+        Shown += async (_, _) => { LayoutLock(); await shield.LoadPhotoAsync(); };
         Controls.Add(web); Controls.Add(shield); shield.BringToFront();
         pad.Completed += async pattern => await HandlePattern(pattern);
         reset.Click += async (_, _) => { if (MessageBox.Show("წაიშალოს ამ Windows პროფილში შენახული პატერნი და სესია?", "Garanti", MessageBoxButtons.YesNo) == DialogResult.Yes) await ResetLogin(); };
@@ -358,7 +375,8 @@ sealed class PatternPad : Control
     public PatternPad()
     {
         DoubleBuffered = true;
-        BackColor = Color.FromArgb(12, 25, 40);
+        SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+        BackColor = Color.Transparent;
         Cursor = Cursors.Cross;
     }
     Point Center(int n) => new((n % 3 + 1) * Width / 4, (n / 3 + 1) * Height / 4);
@@ -414,14 +432,133 @@ sealed class PatternPad : Control
     {
         base.OnPaint(e);
         e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-        using var line = new Pen(Color.MediumTurquoise, 5);
+        using var line = new Pen(Color.FromArgb(65, 235, 212), Math.Max(4, Width / 55)) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round };
         for (int i = 1; i < points.Count; i++) e.Graphics.DrawLine(line, Center(points[i - 1]), Center(points[i]));
         if (dragging && points.Count > 0) e.Graphics.DrawLine(line, Center(points[^1]), cursor);
         for (int i = 0; i < 9; i++)
         {
             var c = Center(i);
-            using var fill = new SolidBrush(points.Contains(i) ? Color.MediumTurquoise : Color.FromArgb(100, 125, 145));
-            e.Graphics.FillEllipse(fill, c.X - 10, c.Y - 10, 20, 20);
+            bool selected = points.Contains(i);
+            int outer = Math.Max(12, Width / 11), inner = Math.Max(7, Width / 19);
+            using var halo = new SolidBrush(selected ? Color.FromArgb(65, 37, 225, 198) : Color.FromArgb(28, 213, 250, 247));
+            using var ring = new Pen(selected ? Color.FromArgb(72, 242, 218) : Color.FromArgb(115, 180, 218, 218), 2);
+            using var fill = new SolidBrush(selected ? Color.FromArgb(95, 255, 225) : Color.FromArgb(190, 215, 218));
+            e.Graphics.FillEllipse(halo, c.X - outer, c.Y - outer, outer * 2, outer * 2);
+            e.Graphics.DrawEllipse(ring, c.X - outer, c.Y - outer, outer * 2, outer * 2);
+            e.Graphics.FillEllipse(fill, c.X - inner, c.Y - inner, inner * 2, inner * 2);
         }
+    }
+}
+
+static class LockArt
+{
+    public static System.Drawing.Drawing2D.GraphicsPath Round(RectangleF r, float radius)
+    {
+        var path = new System.Drawing.Drawing2D.GraphicsPath();
+        float d = Math.Min(radius * 2, Math.Min(r.Width, r.Height));
+        if (d <= 0) return path;
+        path.AddArc(r.X, r.Y, d, d, 180, 90);
+        path.AddArc(r.Right-d, r.Y, d, d, 270, 90);
+        path.AddArc(r.Right-d, r.Bottom-d, d, d, 0, 90);
+        path.AddArc(r.X, r.Bottom-d, d, d, 90, 90);
+        path.CloseFigure();
+        return path;
+    }
+}
+sealed class LockBackdrop : Panel
+{
+    Image? photo;
+    public LockBackdrop() { DoubleBuffered = true; ResizeRedraw = true; BackColor = Color.FromArgb(14, 36, 40); }
+    public async Task LoadPhotoAsync()
+    {
+        try
+        {
+            // The build includes a JPEG converted from the existing website hero.
+            var path = Path.Combine(AppContext.BaseDirectory, "lock-background.jpg");
+            if (!File.Exists(path)) return;
+            using var source = Image.FromFile(path);
+            photo = new Bitmap(source);
+            if (!IsDisposed) Invalidate(true);
+        }
+        catch { /* Keep the gradient fallback if the image cannot load. */ }
+        await Task.CompletedTask;
+    }
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        var r = ClientRectangle;
+        if (r.Width <= 0 || r.Height <= 0) return;
+        using var gradient = new System.Drawing.Drawing2D.LinearGradientBrush(r, Color.FromArgb(12, 32, 36), Color.FromArgb(42, 91, 92), 35f);
+        e.Graphics.FillRectangle(gradient, r);
+        if (photo != null)
+        {
+            float scale = Math.Max(r.Width / (float)photo.Width, r.Height / (float)photo.Height);
+            float w = photo.Width * scale, h = photo.Height * scale;
+            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            e.Graphics.DrawImage(photo, (r.Width-w)/2, (r.Height-h)/2, w, h);
+            using var dim = new SolidBrush(Color.FromArgb(95, 5, 20, 25));
+            e.Graphics.FillRectangle(dim, r);
+        }
+    }
+    protected override void Dispose(bool disposing) { if (disposing) photo?.Dispose(); base.Dispose(disposing); }
+}
+sealed class GlassCard : Panel
+{
+    public GlassCard()
+    {
+        DoubleBuffered = true;
+        SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+        BackColor = Color.Transparent;
+    }
+    public void UpdateShape()
+    {
+        using var shape = LockArt.Round(new RectangleF(0, 0, Width, Height), 30);
+        var previous = Region;
+        Region = new Region(shape);
+        previous?.Dispose();
+        Invalidate(true);
+    }
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        base.OnPaintBackground(e);
+        if (Width < 2 || Height < 2) return;
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        using var path = LockArt.Round(new RectangleF(1, 1, Width-2, Height-2), 30);
+        using var fill = new System.Drawing.Drawing2D.LinearGradientBrush(ClientRectangle, Color.FromArgb(228, 22, 55, 59), Color.FromArgb(241, 9, 30, 34), 70f);
+        using var border = new Pen(Color.FromArgb(145, 172, 223, 219), 1.8f);
+        e.Graphics.FillPath(fill, path);
+        e.Graphics.DrawPath(border, path);
+        using var accent = new Pen(Color.FromArgb(42, 213, 191), 4) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round };
+        e.Graphics.DrawLine(accent, Width * .44f, Height * .247f, Width * .56f, Height * .247f);
+    }
+}
+sealed class GlassButton : Button
+{
+    readonly bool primary;
+    bool hover;
+    public GlassButton(string text, bool primary)
+    {
+        this.primary = primary;
+        Text = text;
+        FlatStyle = FlatStyle.Flat;
+        FlatAppearance.BorderSize = 0;
+        ForeColor = Color.White;
+        Cursor = Cursors.Hand;
+        SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
+        BackColor = Color.Transparent;
+    }
+    protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); hover = true; Invalidate(); }
+    protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = false; Invalidate(); }
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        if (Width < 2 || Height < 2) return;
+        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        using var shape = LockArt.Round(new RectangleF(1, 1, Width-2, Height-2), 15);
+        using var fill = new System.Drawing.Drawing2D.LinearGradientBrush(ClientRectangle,
+            primary ? (hover ? Color.FromArgb(24, 175, 158) : Color.FromArgb(9, 145, 134)) : Color.FromArgb(35, 76, 78),
+            primary ? Color.FromArgb(0, 91, 88) : Color.FromArgb(16, 42, 47), 90f);
+        using var border = new Pen(primary ? Color.FromArgb(39, 212, 193) : Color.FromArgb(135, 172, 176), Focused ? 2.5f : 1.3f);
+        e.Graphics.FillPath(fill, shape); e.Graphics.DrawPath(border, shape);
+        TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, Enabled ? Color.White : Color.Gray,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
     }
 }
