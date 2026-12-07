@@ -1,5 +1,5 @@
 (()=>{
-const endpoint='https://garanti-group-ai.suloanani1.workers.dev/api/chat';
+const endpoint=null;
 const $=id=>document.getElementById(id);
 const toggle=$('gg-chat-toggle'),panel=$('gg-chat-panel'),messages=$('gg-chat-messages'),form=$('gg-chat-form'),input=$('gg-chat-input'),send=$('gg-chat-send'),teaser=$('gg-chat-teaser');
 let busy=false;const history=[];let conversationId=crypto.randomUUID();
@@ -11,6 +11,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.con
 function bubble(text,who){const el=document.createElement('div');el.className='gg-bubble '+(who==='user'?'gg-user':'gg-bot');el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el}
 async function ask(value){
  const question=value.trim();if(!question||busy)return;
+ if(!endpoint){bubble('AI ასისტენტი დროებით მიუწვდომელია. გთხოვთ გამოიყენოთ შეკვეთის ფორმა.','bot');return;}
  if(history.length>=40){bubble('ახალი საუბრისთვის დააჭირეთ „თავიდან დაწყებას“.','bot');return}
  input.value='';bubble(question,'user');busy=true;send.disabled=true;
  const pending=bubble('პასუხს ვამზადებ…','bot');
