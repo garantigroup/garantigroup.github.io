@@ -28,6 +28,7 @@ sealed class Profile
     public string Hash { get; set; } = "";
     public int Failed { get; set; }
     public DateTime BlockedUntil { get; set; }
+    public int PendingOrderAlerts { get; set; }
     public bool OrdersInitialized { get; set; }
     public bool PhonesInitialized { get; set; }
     public HashSet<string> Orders { get; set; } = new();
@@ -60,7 +61,8 @@ sealed class AdminWindow : Form
     string? restoreScript;
     bool locked = true, polling, enrolling, opening, closed;
     int epoch;
-    bool exitRequested, initialized;
+    bool exitRequested, initialized, alertShowing;
+    bool orderPagePending;
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
     public AdminWindow(bool startHidden)
@@ -124,7 +126,7 @@ sealed class AdminWindow : Form
             if (!exitRequested && e.CloseReason == CloseReason.UserClosing)
             { e.Cancel = true; HideToTray(); }
         };
-        clock.Tick += (_, _) => { if (!locked && unlockedFor.IsRunning && unlockedFor.Elapsed >= TimeSpan.FromHours(1)) Lock(); };
+        clock.Tick += async (_, _) => { if (!locked && unlockedFor.IsRunning && unlockedFor.Elapsed >= TimeSpan.FromHours(1)) Lock(); if (orderPagePending && !locked) await OpenOrdersWhenReady(); };
         poll.Tick += async (_, _) => await Poll();
         tray.DoubleClick += (_, _) => Reveal();
         tray.BalloonTipClicked += (_, _) => Reveal();
@@ -193,6 +195,52 @@ sealed class AdminWindow : Form
         Show();
         WindowState = FormWindowState.Maximized;
         Activate();
+    }
+
+    void ShowOrderAlert()
+    {
+        if (closed || alertShowing || profile == null || profile.PendingOrderAlerts <= 0) return;
+        alertShowing = true;
+        var current = profile;
+        int count = current.PendingOrderAlerts;
+        try
+        {
+            Reveal();
+            TopMost = true;
+            BringToFront();
+            Activate();
+            System.Media.SystemSounds.Exclamation.Play();
+            var result = MessageBox.Show(this, "ახალი შეკვეთა: " + count + "\n\nშეკვეთების სანახავად დააჭირეთ OK-ს.", "GARANTI • ახალი შეკვეთა", MessageBoxButtons.OKCancel, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (result == DialogResult.OK && ReferenceEquals(profile, current))
+            {
+                current.PendingOrderAlerts = Math.Max(0, current.PendingOrderAlerts - count);
+                SaveProfile(current);
+                orderPagePending = true;
+                _ = OpenOrdersWhenReady();
+            }
+        }
+        finally { TopMost = false; alertShowing = false; }
+    }
+
+    async Task OpenOrdersWhenReady()
+    {
+        if (!orderPagePending || locked || web.CoreWebView2 == null) return;
+        try
+        {
+            if (!IsAdmin(web.CoreWebView2.Source)) return;
+            var result = await web.CoreWebView2.ExecuteScriptAsync("""
+                (() => {
+                  const dashboard = document.getElementById('dashboard');
+                  if (!dashboard || dashboard.hidden) return false;
+                  const button = document.querySelector('[data-page="orders"]');
+                  const refresh = document.getElementById('refresh-orders');
+                  if (!button || !refresh) return false;
+                  button.click(); refresh.click(); return true;
+                })()
+                """);
+            if (result == "true") orderPagePending = false;
+        }
+        catch { }
     }
 
     static bool IsAdmin(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) &&
@@ -330,7 +378,7 @@ sealed class AdminWindow : Form
 
     async Task ResetLogin()
     {
-        epoch++; activeToken = null; pendingToken = null; pendingPattern = null; enrolling = false;
+        epoch++; activeToken = null; pendingToken = null; pendingPattern = null; enrolling = false; orderPagePending = false;
         unlockedFor.Reset(); locked = true;
         if (File.Exists(ProfilePath)) File.Delete(ProfilePath);
         profile = null;
@@ -379,6 +427,7 @@ sealed class AdminWindow : Form
             if (!Current()) return;
             if (valid == false) { await ResetLogin(); return; }
             if (valid != true) return;
+            if (p.PendingOrderAlerts > 0) ShowOrderAlert();
             using var orders = await GetJson("orders", token);
             if (!Current()) return;
             int newOrders = 0, newPhones = 0;
@@ -391,7 +440,9 @@ sealed class AdminWindow : Form
                     if (p.Orders.Add(Digest(id)) && p.OrdersInitialized) newOrders++;
                 }
                 p.OrdersInitialized = true;
+                p.PendingOrderAlerts += newOrders;
                 SaveProfile(p);
+                if (newOrders > 0) ShowOrderAlert();
             }
             using var inquiries = await GetJson("ai-requests", token);
             if (!Current()) return;
