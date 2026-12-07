@@ -12,12 +12,12 @@ namespace Garanti.Admin;
 static class Program
 {
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
         using var mutex = new Mutex(true, @"Local\Garanti.Admin.Desktop", out bool first);
         if (!first) { MessageBox.Show("Garanti Admin უკვე გაშვებულია."); return; }
         ApplicationConfiguration.Initialize();
-        Application.Run(new AdminWindow());
+        Application.Run(new AdminWindow(args.Contains("--background")));
     }
 }
 
@@ -60,8 +60,10 @@ sealed class AdminWindow : Form
     string? restoreScript;
     bool locked = true, polling, enrolling, opening, closed;
     int epoch;
+    bool exitRequested, initialized;
+    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-    public AdminWindow()
+    public AdminWindow(bool startHidden)
     {
         Text = "Garanti Admin";
         WindowState = FormWindowState.Maximized;
@@ -92,17 +94,47 @@ sealed class AdminWindow : Form
         Controls.Add(web); Controls.Add(shield); shield.BringToFront();
         pad.Completed += async pattern => await HandlePattern(pattern);
         reset.Click += async (_, _) => { if (MessageBox.Show("წაიშალოს ამ Windows პროფილში შენახული პატერნი და სესია?", "Garanti", MessageBoxButtons.YesNo) == DialogResult.Yes) await ResetLogin(); };
-        quit.Click += (_, _) => Close();
+        quit.Click += (_, _) => HideToTray();
+        quit.Text = "ფონურ რეჟიმში გადატანა";
+        var menu = new ContextMenuStrip();
+        menu.Items.Add("გახსნა", null, (_, _) => Reveal());
+        var startup = new ToolStripMenuItem("Windows-თან ერთად გაშვება") { CheckOnClick = true };
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey);
+            key.SetValue("GarantiAdmin", "\"" + Environment.ProcessPath + "\" --background");
+            startup.Checked = true;
+        }
+        catch { startup.Checked = false; }
+        startup.Click += (_, _) =>
+        {
+            try
+            {
+                using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey);
+                if (startup.Checked) key.SetValue("GarantiAdmin", "\"" + Environment.ProcessPath + "\" --background");
+                else key.DeleteValue("GarantiAdmin", false);
+            }
+            catch { startup.Checked = !startup.Checked; }
+        };
+        menu.Items.Add(startup);
+        menu.Items.Add("სრულად გათიშვა", null, (_, _) => { exitRequested = true; Close(); });
+        tray.ContextMenuStrip = menu;
+        FormClosing += (_, e) =>
+        {
+            if (!exitRequested && e.CloseReason == CloseReason.UserClosing)
+            { e.Cancel = true; HideToTray(); }
+        };
         clock.Tick += (_, _) => { if (!locked && unlockedFor.IsRunning && unlockedFor.Elapsed >= TimeSpan.FromHours(1)) Lock(); };
         poll.Tick += async (_, _) => await Poll();
-        tray.DoubleClick += (_, _) => { Show(); WindowState = FormWindowState.Maximized; Activate(); };
-        tray.BalloonTipClicked += (_, _) => { Show(); WindowState = FormWindowState.Maximized; Activate(); };
+        tray.DoubleClick += (_, _) => Reveal();
+        tray.BalloonTipClicked += (_, _) => Reveal();
         FormClosed += (_, _) => { closed = true; clock.Stop(); poll.Stop(); tray.Dispose(); http.Dispose(); };
         Shown += async (_, _) =>
         {
             try
             {
                 profile = ReadProfile();
+                if (startHidden && profile != null) { ShowInTaskbar = false; Hide(); }
                 var env = await CoreWebView2Environment.CreateAsync(userDataFolder: Path.Combine(Root, "WebView2"));
                 await web.EnsureCoreWebView2Async(env);
                 var core = web.CoreWebView2;
@@ -135,10 +167,32 @@ sealed class AdminWindow : Form
                     })();
                     """);
                 clock.Start(); poll.Start();
-                if (profile == null) await OpenAdmin(null); else Lock();
+                initialized = true;
+                if (profile == null) await OpenAdmin(null);
+                else
+                {
+                    Lock();
+                    activeToken = profile.Token;
+                    await Poll();
+                }
             }
             catch (Exception) { ShowShield("Garanti Admin", "WebView2 ან პროფილი ვერ ჩაიტვირთა. გადაამოწმეთ Microsoft Edge WebView2 Runtime.", false); reset.Enabled = false; }
         };
+    }
+
+    void HideToTray()
+    {
+        if (initialized && profile != null) Lock();
+        ShowInTaskbar = false;
+        Hide();
+    }
+
+    void Reveal()
+    {
+        ShowInTaskbar = true;
+        Show();
+        WindowState = FormWindowState.Maximized;
+        Activate();
     }
 
     static bool IsAdmin(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) &&
@@ -474,9 +528,9 @@ sealed class LockBackdrop : Panel
         try
         {
             // The build includes a JPEG converted from the existing website hero.
-            var path = Path.Combine(AppContext.BaseDirectory, "lock-background.jpg");
-            if (!File.Exists(path)) return;
-            using var source = Image.FromFile(path);
+            using var stream = typeof(LockBackdrop).Assembly.GetManifestResourceStream("Garanti.LockBackground.jpg");
+            if (stream == null) return;
+            using var source = Image.FromStream(stream);
             photo = new Bitmap(source);
             if (!IsDisposed) Invalidate(true);
         }
