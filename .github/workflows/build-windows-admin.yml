@@ -19,6 +19,13 @@ jobs:
       - name: Publish Windows x64
         shell: pwsh
         run: dotnet publish desktop/Garanti.Admin.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+      - name: Include existing Garanti website background
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "from PIL import Image; Image.open('assets/v2-hero.webp').convert('RGB').save('out/lock-background.jpg', quality=92)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload Windows application
         uses: actions/upload-artifact@v4
         with:
