@@ -1,0 +1,17 @@
+.gg-upgrade{background:#f4f7fa}.gg-form,.gg-admin-card{background:white;border:1px solid #dbe5ec;border-radius:20px;padding:28px;margin:20px 0}.gg-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gg-upgrade label,.gg-admin label{display:grid;gap:8px;font-size:14px;font-weight:600}.gg-upgrade input,.gg-upgrade select,.gg-upgrade textarea,.gg-admin input,.gg-admin textarea,.gg-admin select{width:100%;padding:12px;border:1px solid #b9cbd8;border-radius:9px;font:inherit;background:#fff;color:#102c43}.gg-upgrade button,.gg-admin button,.gg-filter button{padding:12px 18px;border:1px solid #b4c9d8;border-radius:10px;cursor:pointer;background:#0b477b;color:white;font:inherit;margin:5px}.gg-upgrade button:disabled{opacity:.5;cursor:wait}.gg-item{border:1px solid #d3e0e9;border-radius:14px;padding:22px;margin:20px 0}.gg-item legend{padding:0 10px;font-weight:700}.gg-note{line-height:1.8;color:#4b6578;font-size:14px}.gg-preview{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.gg-preview img{width:90px;height:70px;object-fit:cover;border-radius:8px}.gg-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}.gg-gallery button{background:#143f5c;color:#fff;border:1px solid #7694a9;border-radius:14px;padding:0;overflow:hidden;text-align:left;cursor:pointer}.gg-gallery img{width:100%;height:240px;object-fit:cover}.gg-gallery h3,.gg-gallery p{padding:0 20px}.gg-gallery p{padding-bottom:18px}.gg-admin{max-width:1080px;margin:40px auto;padding:20px;font-family:Arial,sans-serif;color:#102c43;background:#f4f7fa}.gg-admin textarea{min-height:90px}.gg-admin details{margin:16px 0}.gg-admin summary{cursor:pointer;font-weight:bold;padding:14px}.gg-modal{border:0;border-radius:16px;max-width:min(900px,94vw);max-height:90dvh;padding:24px}.gg-modal::backdrop{background:#061a2bd9}.gg-modal img{max-width:100%;max-height:65vh;display:block;margin:14px auto}.gg-status{white-space:pre-wrap;line-height:1.8}.gg-consent{display:flex!important;align-items:start;margin:20px 0}.gg-consent input{width:auto!important;margin-top:5px}a:focus-visible,button:focus-visible{outline:3px solid #e4b85f;outline-offset:4px}
+@media(min-width:700px){#gg-chat-panel{width:min(520px,calc(100vw - 48px));height:min(700px,calc(100dvh - 120px))}.gg-bubble{font-size:15px;line-height:1.85}.gg-chat-form input{font-size:16px}.gg-chat-head strong{font-size:18px}.gg-chat-quick button{font-size:13px}}
+@media(max-width:650px){.gg-fields,.gg-gallery{grid-template-columns:1fr}.gg-form{padding:18px}.gg-item{padding:14px}.gg-admin{margin:0}.gg-gallery img{height:220px}}
+
+.project-grid[hidden]{display:none}
+
+/* The chat is a section, but must not inherit the page section spacing. */
+#gg-chat-panel{padding:0}
+#gg-chat-messages{min-height:0}
+.gg-chat-head,.gg-chat-quick,.gg-chat-form,.gg-chat-foot{flex-shrink:0}
+.gg-project-dialog{font-family:Manrope,"Noto Sans Georgian",sans-serif}
+.gg-admin-card .gg-project-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gg-admin-card .gg-project-fields label{min-width:0}
+.gg-admin-card .gg-project-photos{margin-top:14px}
+.gg-admin-card .gg-project-delete{background:#612b2d;border-color:#8b4548}
+.gg-admin-empty{padding:22px;border:1px dashed #b9cbd8;border-radius:14px;color:#60788a;text-align:center}
+@media(max-width:650px){.gg-admin-card .gg-project-fields{grid-template-columns:1fr}}
