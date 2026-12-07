@@ -86,6 +86,37 @@ if(!$('#login')){
   })
  }
  $('#add-project').onclick=()=>{content.projects.push({title:'',type:'',category:'',location:'',description:'',photos:[]});renderProjects()};
- async function orders(){try{const list=await api('orders');$('#orders').replaceChildren();if(!list.length)el('p','შეკვეთები ჯერ არ არის',$('#orders'));list.forEach(o=>{const box=el('details',undefined,$('#orders'));el('summary',o.value.name+' · '+o.status+' · '+new Date(o.created).toLocaleString('ka-GE'),box);el('p',o.id+' · '+o.value.phone+' · '+o.value.address,box);el('p',o.value.notes,box);o.value.items.forEach((i,index)=>{el('p',`${index+1}. ${i.type} / ${i.material} / ${i.width} × ${i.height} მმ / ${i.quantity} ც. / ${i.notes}`,box);const pre=el('div',undefined,box);pre.className='gg-preview';for(const key of i.photos){const im=el('img',undefined,pre);im.alt='შეკვეთის ფოტო';box.addEventListener('toggle',async function load(){if(!box.open)return;box.removeEventListener('toggle',load);try{const r=await fetch(base+key,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();const reader=new FileReader();reader.onload=()=>im.src=reader.result;reader.readAsDataURL(await r.blob())}catch{im.alt='ფოტოს ჩატვირთვა ვერ მოხერხდა'}})}pre.querySelectorAll('img').forEach(img=>{img.style.cursor='zoom-in';img.onclick=()=>{const d=el('dialog',undefined,document.body);d.className='gg-modal';const b=el('button','დახურვა',d);b.onclick=()=>{d.close();d.remove()};const large=el('img',undefined,d);large.src=img.src;large.alt='შეკვეთის ფოტო';d.showModal()}})});const s=el('select',undefined,box);['მზადდება','ახალი','დაკავშირება','მუშავდება','დასრულებული','გაუქმებული'].forEach(x=>{const opt=el('option',x,s);opt.selected=x===o.status});s.disabled=o.status==='მზადდება';s.onchange=async()=>{try{await api('orders','PUT',{id:o.id,status:s.value});await orders()}catch(e){fail(e)}};const del=el('button','შეკვეთის წაშლა',box);del.onclick=async()=>{if(confirm('წაიშალოს ეს შეკვეთა და მისი ფოტოები?'))try{await api('orders?id='+encodeURIComponent(o.id),'DELETE');await orders()}catch(e){fail(e)}}})}catch(e){fail(e)}}$('#refresh-orders').onclick=orders;if($('#refresh-ai')){$('#refresh-ai').onclick=async()=>{await (await import('./ai-admin.js?v=ai-20261027')).load(api,fail)};$('#ai-search').oninput=async()=>{(await import('./ai-admin.js?v=ai-20261027')).filter()}};$('#logout').onclick=async()=>{try{await api('logout','POST',{})}catch{}token='';sessionStorage.removeItem('gg-session');location.reload()};
+ async function orders(){try{const list=await api('orders');$('#orders').replaceChildren();if(!list.length)el('p','შეკვეთები ჯერ არ არის',$('#orders'));list.forEach(o=>{const box=el('details',undefined,$('#orders'));el('summary',o.value.name+' · '+o.status+' · '+new Date(o.created).toLocaleString('ka-GE'),box);el('p',o.id+' · '+o.value.phone+' · '+o.value.address,box);el('p',o.value.notes,box);o.value.items.forEach((i,index)=>{el('p',`${index+1}. ${i.type} / ${i.material} / ${i.width} × ${i.height} მმ / ${i.quantity} ც. / ${i.notes}`,box);const pre=el('div',undefined,box);pre.className='gg-preview';for(const [photoIndex,key] of i.photos.entries()){
+ const card=el('div',undefined,pre);card.className='gg-order-photo';
+ const im=el('img',undefined,card);im.alt='შეკვეთის ფოტო';
+ const download=el('button','↓ ფოტოს ჩამოტვირთვა',card);download.type='button';download.className='gg-photo-download';
+ let photoBlob=null,inflight=null;
+ async function getPhoto(){
+  if(photoBlob)return photoBlob;
+  if(!inflight)inflight=(async()=>{
+   const url=new URL(base+key);if(url.origin!==new URL(base).origin)throw Error('ფოტოს მისამართი არასწორია.');
+   const response=await fetch(url,{headers:{Authorization:'Bearer '+token},redirect:'error'});
+   if(!response.ok)throw Error('ფოტოს ჩამოტვირთვა ვერ მოხერხდა.');
+   const blob=await response.blob();
+   if(!['image/jpeg','image/png','image/webp'].includes(blob.type.split(';')[0]))throw Error('ფოტოს ფორმატი არ არის მხარდაჭერილი.');
+   photoBlob=blob;return blob;
+  })().finally(()=>{inflight=null});
+  return inflight;
+ }
+ box.addEventListener('toggle',async function load(){if(!box.open)return;try{
+  const blob=await getPhoto();const reader=new FileReader();reader.onload=()=>im.src=reader.result;reader.readAsDataURL(blob);
+  box.removeEventListener('toggle',load);
+ }catch{im.alt='ფოტოს ჩატვირთვა ვერ მოხერხდა'}});
+ download.onclick=async()=>{
+  download.disabled=true;
+  try{
+   const blob=await getPhoto();
+   const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[blob.type.split(';')[0]];
+   const name='Garanti-'+String(o.id).replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+(index+1)+'-'+(photoIndex+1)+'.'+ext;
+   const objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+  }catch(e){fail(e);alert(e.message)}finally{download.disabled=false}
+ };
+ im.addEventListener('click',()=>{}, {once:true});
+}pre.querySelectorAll('img').forEach(img=>{img.style.cursor='zoom-in';img.onclick=()=>{const d=el('dialog',undefined,document.body);d.className='gg-modal';const b=el('button','დახურვა',d);b.onclick=()=>{d.close();d.remove()};const large=el('img',undefined,d);large.src=img.src;large.alt='შეკვეთის ფოტო';d.showModal()}})});const s=el('select',undefined,box);['მზადდება','ახალი','დაკავშირება','მუშავდება','დასრულებული','გაუქმებული'].forEach(x=>{const opt=el('option',x,s);opt.selected=x===o.status});s.disabled=o.status==='მზადდება';s.onchange=async()=>{try{await api('orders','PUT',{id:o.id,status:s.value});await orders()}catch(e){fail(e)}};const del=el('button','შეკვეთის წაშლა',box);del.onclick=async()=>{if(confirm('წაიშალოს ეს შეკვეთა და მისი ფოტოები?'))try{await api('orders?id='+encodeURIComponent(o.id),'DELETE');await orders()}catch(e){fail(e)}}})}catch(e){fail(e)}}$('#refresh-orders').onclick=orders;if($('#refresh-ai')){$('#refresh-ai').onclick=async()=>{await (await import('./ai-admin.js?v=ai-20261027')).load(api,fail)};$('#ai-search').oninput=async()=>{(await import('./ai-admin.js?v=ai-20261027')).filter()}};$('#logout').onclick=async()=>{try{await api('logout','POST',{})}catch{}token='';sessionStorage.removeItem('gg-session');location.reload()};
 }
 

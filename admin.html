@@ -363,6 +363,7 @@ body.gg-admin a {color:var(--accent2)}
   .panel-actions button {flex:1}
 }
 #ai-requests details{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}#ai-requests summary{cursor:pointer;line-height:1.8}#ai-requests p{line-height:1.8}#ai-requests button,#ai-requests select{margin:10px 8px 0 0}
+.gg-order-photo{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:120px;max-width:240px}.gg-order-photo img{width:100%;object-fit:contain}.gg-photo-download{padding:9px 12px!important;background:#087e76!important;color:white!important;border:1px solid #35bcb0!important;border-radius:9px!important;font-weight:600!important;cursor:pointer}.gg-photo-download:disabled{opacity:.55;cursor:wait}
 </style>
 <link rel="stylesheet" href="admin-v2.css?v=20261028-1">
 </head>
@@ -769,7 +770,7 @@ body.gg-admin a {color:var(--accent2)}
 
 <!-- Existing Firebase and admin business logic -->
 <script src="site-config.js?v=d1-worker-20261207c"></script>
-<script src="upgrade.js?v=d1-worker-20261207c" defer></script>
+<script src="upgrade.js?v=photo-download-20261207" defer></script>
 
 </body>
 </html>
