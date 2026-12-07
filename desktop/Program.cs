@@ -63,6 +63,9 @@ sealed class AdminWindow : Form
     int epoch;
     bool exitRequested, initialized, alertShowing;
     bool orderPagePending;
+    bool autoOpenOrders;
+    readonly ToolStripMenuItem notifyOnly = new("მხოლოდ შეტყობინება");
+    readonly ToolStripMenuItem notifyAndOpen = new("აპის ავტომატურად გახსნა + ხმა");
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
     public AdminWindow(bool startHidden)
@@ -119,6 +122,22 @@ sealed class AdminWindow : Form
             catch { startup.Checked = !startup.Checked; }
         };
         menu.Items.Add(startup);
+        var settings = new ToolStripMenuItem("პარამეტრები");
+        var orderMode = new ToolStripMenuItem("ახალი შეკვეთის რეჟიმი");
+        orderMode.DropDownItems.Add(notifyOnly);
+        orderMode.DropDownItems.Add(notifyAndOpen);
+        settings.DropDownItems.Add(orderMode);
+        menu.Items.Add(settings);
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Garanti\AdminDesktop");
+            autoOpenOrders = key?.GetValue("AutoOpenOrders") is int mode && mode == 1;
+        }
+        catch { autoOpenOrders = false; }
+        notifyOnly.Checked = !autoOpenOrders;
+        notifyAndOpen.Checked = autoOpenOrders;
+        notifyOnly.Click += (_, _) => SetOrderMode(false);
+        notifyAndOpen.Click += (_, _) => SetOrderMode(true);
         menu.Items.Add("სრულად გათიშვა", null, (_, _) => { exitRequested = true; Close(); });
         tray.ContextMenuStrip = menu;
         FormClosing += (_, e) =>
@@ -197,9 +216,28 @@ sealed class AdminWindow : Form
         Activate();
     }
 
+    void SetOrderMode(bool autoOpen)
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Garanti\AdminDesktop");
+            key.SetValue("AutoOpenOrders", autoOpen ? 1 : 0, Microsoft.Win32.RegistryValueKind.DWord);
+            autoOpenOrders = autoOpen;
+            notifyOnly.Checked = !autoOpenOrders;
+            notifyAndOpen.Checked = autoOpenOrders;
+            if (!autoOpenOrders && profile != null && profile.PendingOrderAlerts > 0)
+            {
+                tray.ShowBalloonTip(6000, "Garanti Admin", "ახალი შეკვეთა: " + profile.PendingOrderAlerts, ToolTipIcon.Info);
+                profile.PendingOrderAlerts = 0;
+                SaveProfile(profile);
+            }
+        }
+        catch { MessageBox.Show("პარამეტრი ვერ შეინახა.", "Garanti Admin"); }
+    }
+
     void ShowOrderAlert()
     {
-        if (closed || alertShowing || profile == null || profile.PendingOrderAlerts <= 0) return;
+        if (!autoOpenOrders || closed || alertShowing || profile == null || profile.PendingOrderAlerts <= 0) return;
         alertShowing = true;
         var current = profile;
         int count = current.PendingOrderAlerts;
@@ -427,7 +465,16 @@ sealed class AdminWindow : Form
             if (!Current()) return;
             if (valid == false) { await ResetLogin(); return; }
             if (valid != true) return;
-            if (p.PendingOrderAlerts > 0) ShowOrderAlert();
+            if (p.PendingOrderAlerts > 0)
+            {
+                if (autoOpenOrders) ShowOrderAlert();
+                else
+                {
+                    tray.ShowBalloonTip(6000, "Garanti Admin", "ახალი შეკვეთა: " + p.PendingOrderAlerts, ToolTipIcon.Info);
+                    p.PendingOrderAlerts = 0;
+                    SaveProfile(p);
+                }
+            }
             using var orders = await GetJson("orders", token);
             if (!Current()) return;
             int newOrders = 0, newPhones = 0;
@@ -440,9 +487,13 @@ sealed class AdminWindow : Form
                     if (p.Orders.Add(Digest(id)) && p.OrdersInitialized) newOrders++;
                 }
                 p.OrdersInitialized = true;
-                p.PendingOrderAlerts += newOrders;
+                if (autoOpenOrders) p.PendingOrderAlerts += newOrders;
                 SaveProfile(p);
-                if (newOrders > 0) ShowOrderAlert();
+                if (newOrders > 0)
+                {
+                    if (autoOpenOrders) ShowOrderAlert();
+                    else tray.ShowBalloonTip(6000, "Garanti Admin", "ახალი შეკვეთა: " + newOrders, ToolTipIcon.Info);
+                }
             }
             using var inquiries = await GetJson("ai-requests", token);
             if (!Current()) return;
@@ -458,10 +509,9 @@ sealed class AdminWindow : Form
                 p.PhonesInitialized = true;
                 SaveProfile(p);
             }
-            if (newOrders + newPhones > 0)
+            if (newPhones > 0)
             {
                 var parts = new List<string>();
-                if (newOrders > 0) parts.Add("ახალი შეკვეთა: " + newOrders);
                 if (newPhones > 0) parts.Add("ჩატში მიღებული ნომერი: " + newPhones);
                 tray.ShowBalloonTip(6000, "Garanti Admin", string.Join(" • ", parts), ToolTipIcon.Info);
             }
