@@ -3,6 +3,7 @@ import {saveGithubImage, githubImagesConfigured} from './github-images.js';
 // Run node scripts/build-worker.mjs for the dashboard's standalone deploy.js.
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const ALLOWED_ORIGIN = "https://teslamap.github.io";
+const ALLOWED_ORIGINS = new Set([ALLOWED_ORIGIN, "https://garantigroup.github.io", "https://garanti-group.pages.dev"]);
 
 const SYSTEM_PROMPT = `
 შენ ხარ Garanti Group-ის ვებსაიტის AI კონსულტანტი.
@@ -620,12 +621,12 @@ async function inquiries(request,env){
  return result.meta.changes?json({ok:true}):json({error:'NOT_FOUND'},404);
 }
 
-export default {
+const handler = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
 
-    if (origin && origin !== ALLOWED_ORIGIN) {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
       return json({ error: "Origin not allowed" }, 403);
     }
 
@@ -716,3 +717,15 @@ export default {
   }
 };
 
+
+// Apply CORS per request; never store the current origin in shared worker state.
+export default {
+  async fetch(request, env) {
+    const response = await handler.fetch(request, env);
+    const origin = request.headers.get("Origin");
+    const headers = new Headers(response.headers);
+    headers.delete("Access-Control-Allow-Origin");
+    if (origin && ALLOWED_ORIGINS.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
+    return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+  }
+};
